@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemap de lanzamiento — exploretikizia.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F1;--panel:#FFF;--line:#E4DFD3;--line2:#D3CCBC;--ink:#1C2B22;--muted:#5F6B60;--faint:#93998F;
+--green:#14532D;--green2:#1E7A43;--orange:#EA7317;--red:#C81E1E;--amber:#B45309;--blue:#3B6EA8;--teal:#0F766E;--rose:#BE4B72;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.5;padding:44px 36px 80px}
+.wrap{max-width:1280px;margin:0 auto}
+header{border-bottom:1px solid var(--line2);padding-bottom:24px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.1;color:var(--green)}
+h1 em{font-style:italic;color:var(--ink)}
+.sub{color:var(--muted);margin-top:10px;max-width:880px;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:13px 15px}
+.kpi .v{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--green2);line-height:1}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:5px}
+.kpi.o .v{color:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:11px;font-size:12px;color:var(--muted);margin-top:16px;align-items:center}
+.legend .lg{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:4px 9px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+section{margin-top:44px}
+h2{font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin-bottom:4px;color:var(--green)}
+h2 .n{font-family:var(--mono);font-size:11px;color:var(--faint);margin-right:9px}
+.desc{color:var(--muted);font-size:13.5px;margin-bottom:16px;max-width:900px}
+.tree{font-size:13.5px}
+.tree ul{list-style:none;padding-left:26px;position:relative}
+.tree ul::before{content:"";position:absolute;left:8px;top:0;bottom:13px;border-left:1px solid var(--line2)}
+.tree li{position:relative;padding:4px 0 4px 11px}
+.tree li::before{content:"";position:absolute;left:-18px;top:17px;width:30px;border-top:1px solid var(--line2)}
+.tree > ul{padding-left:0} .tree > ul::before{display:none}
+.tree > ul > li{padding-left:0} .tree > ul > li::before{display:none}
+.node{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:5px 11px;flex-wrap:wrap}
+.node .t{font-weight:500;font-size:13px}
+.node .url{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.node .meta{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.node .meta.o{color:var(--amber)}
+.node.exist{border-left:4px solid var(--green2)}
+.node.new{border-left:4px solid var(--orange);background:#FFF9F3}
+.node.sys{border-left:4px solid var(--faint)}
+.node.video{border-left:4px solid var(--red);background:#FFF6F6}
+.node.hot{box-shadow:0 0 0 1px rgba(234,115,23,.18)}
+.badge{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-radius:4px;padding:2px 6px;font-weight:500}
+.b-hub{background:rgba(15,118,110,.10);color:var(--teal)}
+.b-cat{background:rgba(30,122,67,.10);color:var(--green2)}
+.b-info{background:rgba(190,75,114,.10);color:var(--rose)}
+.b-yt{background:var(--red);color:#fff}
+.pill{font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.p-merge{background:rgba(15,118,110,.12);color:var(--teal)}
+.p-noidx{background:var(--amber);color:#fff}
+.note{color:var(--faint);font-size:11.5px;font-style:italic}
+.verdict{background:#EAF5EE;border:1px solid #BFDDC9;border-left:4px solid var(--green2);border-radius:10px;padding:15px 19px;margin-top:14px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green);text-align:left;padding:9px 12px}
+td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.mono{font-family:var(--mono);font-size:11px;color:var(--green2)}
+td.mut{color:var(--muted)}
+tr:last-child td{border-bottom:none}
+b{font-weight:600}
+footer{margin-top:58px;border-top:1px solid var(--line2);padding-top:16px;font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){body{padding:26px 12px 60px}.node .url{width:100%}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <div class="eyebrow">Sitemap de lanzamiento · Agosto 2026 · solo Fase 1 · documento de desarrollo</div>
+  <h1>exploretikizia.com — <em>sitemap de lanzamiento</em></h1>
+  <p class="sub">Únicamente lo que se construye ahora. Sin proyecciones ni fases futuras. Regla #1: ninguna URL con tráfico cambia de lugar — los 69 posts existentes conservan sus URLs en la raíz del dominio.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">69</div><div class="l">posts existentes, URLs intactas</div></div>
+    <div class="kpi"><div class="v">32</div><div class="l">tours nuevos en 5 categorías</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">páginas editoriales nuevas (hub + 5 atracciones)</div></div>
+    <div class="kpi"><div class="v">4</div><div class="l">info products (packing list + 2 ebooks + landing)</div></div>
+    <div class="kpi o"><div class="v">16</div><div class="l">redirects 301 en total</div></div>
+  </div>
+  <div class="legend">
+    <span class="lg"><i style="background:var(--green2)"></i>Existe · se conserva</span>
+    <span class="lg"><i style="background:var(--orange)"></i>Nuevo · se crea</span>
+    <span class="lg"><i style="background:var(--faint)"></i>Sistema</span>
+    <span class="lg"><span class="pill p-noidx">noindex</span></span>
+    <span class="lg" style="color:var(--amber)">★ mejor keyword del catálogo</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span>Árbol del sitio</h2>
+  <div class="tree">
+  <ul>
+    <li><span class="node exist hot"><span class="t">Home</span><span class="url">/</span><span class="meta">misma URL · rediseño: destino + tours + rent a car + ebooks + Rodrigo como cara visible</span></span>
+      <ul>
+
+        <li><span class="node new hot"><span class="badge b-hub">Hub</span><span class="t">La Fortuna &amp; Arenal</span><span class="url">/la-fortuna/</span><span class="meta o">things to do in la fortuna cr · 1,900+ · KD 2-3 · TP 4,500</span><span class="meta">formato editorial: «15 Best Things to Do in La Fortuna — by a local guide» · fecha visible · H2 numerados · sección «what I'd skip»</span></span>
+          <ul>
+            <li><span class="node new"><span class="t">Arenal Volcano</span><span class="url">/la-fortuna/arenal-volcano/</span><span class="meta o">arenal 1968 · 300 · KD 1</span></span></li>
+            <li><span class="node new"><span class="t">La Fortuna Waterfall</span><span class="url">/la-fortuna/la-fortuna-waterfall/</span><span class="meta o">la fortuna waterfall · 6,000 · KD 9 + tickets 400 · KD 0</span></span></li>
+            <li><span class="node new"><span class="t">Hanging Bridges / Mistico</span><span class="url">/la-fortuna/hanging-bridges/</span><span class="meta o">mistico hanging bridges · 2,900 · KD 1 — quick win #1</span></span></li>
+            <li><span class="node new"><span class="t">Río Celeste</span><span class="url">/la-fortuna/rio-celeste/</span><span class="meta o">tenorio volcano np · 1,900 · KD 24</span></span></li>
+            <li><span class="node new"><span class="t">Caño Negro</span><span class="url">/la-fortuna/cano-negro/</span><span class="meta o">cano negro wildlife refuge · 250 · KD 3</span></span></li>
+            <li><span class="note">Cada atracción: relato en primera persona + FAQPage schema + tours integrados en el texto + sección «Getting around» que enlaza a Rent a Car.</span></li>
+          </ul>
+        </li>
+
+        <li><span class="node new hot"><span class="badge b-cat">Shop</span><span class="t">Tours</span><span class="url">/tours/</span><span class="meta o">la fortuna tours · 250 · KD 4 + arenal volcano tours · 250 · KD 2</span><span class="meta">32 productos · URL plana · filtros: categoría · dificultad · duración · precio</span></span>
+          <ul>
+            <li><span class="node new"><span class="badge b-cat">Cat</span><span class="t">Hiking & Trekking</span><span class="url">/tours/hiking-trekking/</span><span class="meta">8 productos</span></span>
+<ul>
+<li><span class="node new"><span class="t">Río Celeste &amp; Tenorio Hike</span><span class="url">/tours/rio-celeste-tour-from-la-fortuna/</span><span class="meta">$122 / $85</span><span class="meta o">rio celeste tour from la fortuna · 100 · KD 1</span></span></li>
+<li><span class="node new"><span class="t">Arenal Volcano Park Expedition</span><span class="url">/tours/arenal-volcano-hike/</span><span class="meta">$66 / $45</span><span class="meta o">arenal volcano hike · 800 · KD 2 ★</span></span></li>
+<li><span class="node new"><span class="t">Children&#x27;s Eternal Rainforest</span><span class="url">/tours/childrens-eternal-rainforest-tour/</span><span class="meta">$127 / $89</span><span class="meta o">childrens eternal rainforest · 80 · KD 1</span></span></li>
+<li><span class="node new"><span class="t">Cloud Forest Juan Castro Blanco</span><span class="url">/tours/juan-castro-blanco-national-park-hike/</span><span class="meta">$122 / $85</span><span class="meta o">juan castro blanco np · 150 · KD 0</span></span></li>
+<li><span class="node new"><span class="t">Hule Lagoon Crater Trekking</span><span class="url">/tours/hule-lagoon-trekking/</span><span class="meta">$122 / $85</span><span class="meta o">laguna de hule · long-tail</span></span></li>
+<li><span class="node new"><span class="t">Jungle Trekking &amp; Culture</span><span class="url">/tours/jungle-trekking-la-fortuna/</span><span class="meta">$97</span><span class="meta o">jungle trekking la fortuna</span></span></li>
+<li><span class="node new"><span class="t">Jungle Trekking La Tigra</span><span class="url">/tours/jungle-hike-la-tigra-reserve/</span><span class="meta">$127 / $89</span><span class="meta o">bosque la tigra</span></span></li>
+<li><span class="node new"><span class="t">Extreme Hike Fortuna→Monteverde</span><span class="url">/tours/la-fortuna-to-monteverde-hike/</span><span class="meta">$216</span><span class="meta o">la fortuna to monteverde hike</span></span></li>
+</ul></li>
+<li><span class="node new"><span class="badge b-cat">Cat</span><span class="t">Nature & Wildlife</span><span class="url">/tours/nature-wildlife/</span><span class="meta">12 productos</span></span>
+<ul>
+<li><span class="node new"><span class="t">Sloth Watching Tour</span><span class="url">/tours/sloth-tour-la-fortuna/</span><span class="meta">$70 / $55</span><span class="meta o">sloth tour la fortuna · 200 + cr · 200 · KD 0</span></span></li>
+<li><span class="node new"><span class="t">Safari Float Peñas Blancas</span><span class="url">/tours/safari-float-la-fortuna/</span><span class="meta">$73 / $44</span><span class="meta o">safari float la fortuna · 100 · KD 0</span></span></li>
+<li><span class="node new"><span class="t">Arenal Hanging Bridges</span><span class="url">/tours/arenal-hanging-bridges-tour/</span><span class="meta">$75 / $50</span><span class="meta o">arenal hanging bridges · 700 · KD 4</span></span></li>
+<li><span class="node new"><span class="t">La Fortuna Waterfall Hike</span><span class="url">/tours/la-fortuna-waterfall-tour/</span><span class="meta">$63 / $44</span><span class="meta o">la fortuna waterfall tour · 60 · KD 4</span></span></li>
+<li><span class="node new"><span class="t">Night Walk + Dinner</span><span class="url">/tours/night-tour-la-fortuna/</span><span class="meta">$84 / $59</span><span class="meta o">la fortuna night tour · 150 · KD 0</span></span></li>
+<li><span class="node new"><span class="t">Night Walk Arenal Oasis</span><span class="url">/tours/arenal-oasis-night-walk/</span><span class="meta">$67 / $51</span><span class="meta o">arenal night walk · venue</span></span></li>
+<li><span class="node new"><span class="t">Birdwatching Observatory Lodge</span><span class="url">/tours/birdwatching-arenal-observatory-lodge/</span><span class="meta">$94 / $79</span><span class="meta o">long-tail de venue</span></span></li>
+<li><span class="node new"><span class="t">Birdwatching Arenal Lake</span><span class="url">/tours/birdwatching-arenal-lake/</span><span class="meta">$83 / $75</span><span class="meta o">long-tail de venue</span></span></li>
+<li><span class="node new"><span class="t">Birdwatching Ecocentro Danaus</span><span class="url">/tours/birdwatching-ecocentro-danaus/</span><span class="meta">$100 / $75</span><span class="meta o">long-tail de venue</span></span></li>
+<li><span class="node new"><span class="t">Birdwatching Natura Park</span><span class="url">/tours/birdwatching-arenal-natura-park/</span><span class="meta">$76 / $51</span><span class="meta o">long-tail de venue</span></span></li>
+<li><span class="node new"><span class="t">Birdwatching Monkey Park</span><span class="url">/tours/birdwatching-monkey-park/</span><span class="meta">$71</span><span class="meta o">long-tail de venue</span></span></li>
+<li><span class="node new"><span class="t">Caño Negro Boat Tour</span><span class="url">/tours/cano-negro-wildlife-refuge-tour/</span><span class="meta">$85 / $60</span><span class="meta o">cano negro wildlife refuge · 250 · KD 3</span></span></li>
+</ul></li>
+<li><span class="node new"><span class="badge b-cat">Cat</span><span class="t">Cultural Experiences</span><span class="url">/tours/cultural/</span><span class="meta">5 productos</span></span>
+<ul>
+<li><span class="node new"><span class="t">Campesino Farm Experience</span><span class="url">/tours/farm-tour-la-fortuna/</span><span class="meta">$89 / $62</span><span class="meta o">farm tour la fortuna</span></span></li>
+<li><span class="node new"><span class="t">Maleku Indigenous Reserve</span><span class="url">/tours/maleku-indigenous-village-tour/</span><span class="meta">$108 / $76</span><span class="meta o">maleku indigenous village tour</span></span></li>
+<li><span class="node new"><span class="t">Pura Vida Cooking Class</span><span class="url">/tours/cooking-class-la-fortuna/</span><span class="meta">$88 / $77</span><span class="meta o">la fortuna cooking class · 50 · KD 0</span></span></li>
+<li><span class="node new"><span class="t">Monkey Farm Experience</span><span class="url">/tours/monkey-farm-experience-la-fortuna/</span><span class="meta">$99</span><span class="meta o">farm experience la fortuna</span></span></li>
+<li><span class="node new"><span class="t">Coffee &amp; Chocolate Tour</span><span class="url">/tours/coffee-and-chocolate-tour-la-fortuna/</span><span class="meta">$50 / $39</span><span class="meta o">coffee and chocolate la fortuna · 100 · KD 0</span></span></li>
+</ul></li>
+<li><span class="node new"><span class="badge b-cat">Cat</span><span class="t">Adventure</span><span class="url">/tours/adventure/</span><span class="meta">6 productos</span></span>
+<ul>
+<li><span class="node new"><span class="t">Big Ama Canopy Zipline</span><span class="url">/tours/arenal-zipline-canopy-tour/</span><span class="meta">$83 / $70</span><span class="meta o">arenal zipline · 50 · KD 2</span></span></li>
+<li><span class="node new"><span class="t">Canyoning Waterfall Rappelling</span><span class="url">/tours/canyoning-la-fortuna/</span><span class="meta">$105</span><span class="meta o">canyoning la fortuna · 200 · KD 12</span></span></li>
+<li><span class="node new"><span class="t">Jungle &amp; Maleku&#x27;s ATV</span><span class="url">/tours/atv-tour-la-fortuna/</span><span class="meta">SGL $87 / DBL $51</span><span class="meta o">atv tour la fortuna · 60 · KD 17</span></span></li>
+<li><span class="node new"><span class="t">Discovery Adventure ATV</span><span class="url">/tours/discovery-atv-adventure-la-fortuna/</span><span class="meta">SGL $101 / DBL $64</span><span class="meta o">arenal atv adventure</span></span></li>
+<li><span class="node new"><span class="t">White Water Rafting</span><span class="url">/tours/white-water-rafting-la-fortuna/</span><span class="meta">pend. tarifario</span><span class="meta o">rafting la fortuna · 40 · KD 3 · BORRADOR</span></span></li>
+<li><span class="node new"><span class="t">Horseback Riding Waterfall</span><span class="url">/tours/horseback-riding-la-fortuna/</span><span class="meta">$83 / $62</span><span class="meta o">horseback riding la fortuna · 100 · KD 0</span></span></li>
+</ul></li>
+<li><span class="node new"><span class="badge b-cat">Cat</span><span class="t">Combos</span><span class="url">/tours/combos/</span><span class="meta">1 producto</span></span>
+<ul>
+<li><span class="node new"><span class="t">Combo Volcano + Waterfall + Bridges</span><span class="url">/tours/arenal-combo-volcano-waterfall-hanging-bridges/</span><span class="meta">$164 / $115</span><span class="meta o">arenal combo tour · intención de itinerario</span></span></li>
+</ul></li>
+
+            <li><span class="note">Plantilla única con módulos condicionales (hiking, restricciones de seguridad, tabla comparativa, storytelling flagship). Precios adulto/niño con IVA incluido. Badge instant/on-request por producto. Sale price de Woo listo para promos.</span></li>
+          </ul>
+        </li>
+
+        <li><span class="node new hot"><span class="badge b-hub">Landing</span><span class="t">Rent a Car in Costa Rica</span><span class="url">/rent-a-car/</span><span class="meta o">car rental costa rica · 4,500 · KD 28 · CPC $1.40 · TP 8,000</span></span>
+          <ul>
+            <li><span class="node new"><span class="t">Widget de reserva Adobe</span><span class="url">iframe → adobecar.cr/iframer?id=EXPTK&amp;Lang=ENG</span><span class="meta">arriba de la página · cero inventario, cero checkout propio</span></span></li>
+            <li><span class="node new"><span class="t">H2: Pick-up at San José Airport (SJO)</span><span class="url">#san-jose-airport</span><span class="meta o">1,000 · KD 6 · CPC $2.00</span></span></li>
+            <li><span class="node new"><span class="t">H2: Pick-up at Liberia Airport (LIR)</span><span class="url">#liberia-airport</span><span class="meta o">500 · KD 1 · CPC $2.50 ★</span></span></li>
+            <li><span class="node new"><span class="t">H2: The mandatory insurance, explained</span><span class="url">#insurance</span><span class="meta o">200 · KD 3 — pieza de confianza del clúster</span></span></li>
+            <li><span class="node new"><span class="t">H2: Do you really need a 4x4?</span><span class="url">#4x4</span><span class="meta o">4x4 rental costa rica · 150 · KD 8</span></span></li>
+            <li><span class="node new"><span class="t">H2: Is it safe to drive here? · FAQ</span><span class="url">#driving</span><span class="meta o">driving in costa rica · 1,200 · KD 0 + is it safe to drive · 350 · KD 0</span></span></li>
+            <li><span class="note">Mínimo 1,500 palabras propias + FAQPage schema. Un iframe solo no rankea. Enlaces entrantes: posts DIY, hub, atracciones, checkout, packing list.</span></li>
+          </ul>
+        </li>
+
+        <li><span class="node new"><span class="badge b-info">Info</span><span class="t">Digital Guides</span><span class="url">/guides/</span></span>
+          <ul>
+            <li><span class="node new hot"><span class="badge b-info">$0</span><span class="t">Costa Rica Packing List (lead magnet)</span><span class="url">/costa-rica-packing-list/</span><span class="meta">→ AWeber · CTA en los 69 posts, hub, atracciones y confirmación de compra</span></span></li>
+            <li><span class="node new"><span class="t">La Fortuna Self-Guided Guide</span><span class="url">/guides/la-fortuna-guide/</span><span class="meta">$10 · conversión natural del post DIY del Arenal (1,115 clicks)</span></span></li>
+            <li><span class="node new"><span class="t">Chirripó Valley Guide</span><span class="url">/guides/chirripo-valley-guide/</span><span class="meta">$10 · demanda probada: clúster Chirripó 446 clicks</span></span></li>
+          </ul>
+        </li>
+
+        <li><span class="node exist hot"><span class="t">Blog — 69 posts intactos en la raíz</span><span class="url">/blog/ (listado) · posts en /slug/ raíz</span><span class="meta">5,365 clicks orgánicos protegidos · paginación se mantiene</span></span>
+          <ul>
+            <li><span class="node exist"><span class="badge b-cat">Cat</span><span class="t">5 categorías consolidadas (de 13)</span><span class="url">/category/national-parks-hiking/ · /waterfalls/ · /wildlife-nature/ · /culture-pura-vida/ · /travel-tips/</span><span class="meta">cada una con intro editorial · las 8 viejas → 301</span></span></li>
+            <li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">La Fortuna</span><span class="meta">4 posts · 1,542 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/tips-for-doing-a-successful-self-guided-hike-at-arenal-volcano-national-park/</span><span class="meta">1,115 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ ebook La Fortuna + CTA Arenal Volcano Hike</span></span></li>
+<li><span class="node exist"><span class="url">/tips-for-visiting-juan-castro-blanco-national-park/</span><span class="meta">248 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA Juan Castro Blanco Hike</span></span></li>
+<li><span class="node exist"><span class="url">/rio-celeste-a-waterfall-and-its-turquoise-waters/</span><span class="meta">111 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA Río Celeste Tour</span></span></li>
+<li><span class="node exist"><span class="url">/get-laguna-de-hule/</span><span class="meta">68 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA Hule Lagoon Trekking</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Chirripó</span><span class="meta">4 posts · 446 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/how-to-make-reservations-for-el-cerro-chirripo-costa-rica/</span><span class="meta">205 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA ebook Chirripó</span></span></li>
+<li><span class="node exist"><span class="url">/complete-guide-hiking-cerro-chirripo-national-park/</span><span class="meta">194 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA ebook Chirripó</span></span></li>
+<li><span class="node exist"><span class="url">/cerro-chirripo/</span><span class="meta">45 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA ebook Chirripó</span></span></li>
+<li><span class="node exist"><span class="url">/cerro-chirripo-city-guide/</span><span class="meta">2 clicks</span><span class="pill p-merge">fusionar 301</span><span class="meta o">301 → complete guide</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Corcovado / Osa</span><span class="meta">4 posts · 526 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/15-different-animals-to-photograph-in-corcovado-national-park/</span><span class="meta">256 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/how-to-get-to-drake-bay-or-corcovado-through-sierpe/</span><span class="meta">145 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/hiking-corcovado-national-park-from-sirena-to-carate-station/</span><span class="meta">102 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/corcovado-national-park/</span><span class="meta">23 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Cataratas</span><span class="meta">7 posts · 588 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/tips-visiting-nauyaca-waterfalls/</span><span class="meta">287 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/waterfall-near-jaco-costa-rica/</span><span class="meta">234 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/llanos-de-cortes-waterfall/</span><span class="meta">37 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/cascada-el-pavon-ojochal/</span><span class="meta">12 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/tesoro-escondido-costa-rica-waterfall/</span><span class="meta">8 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/horseback-riding-dantas-waterfall/</span><span class="meta">6 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ rel. Horseback La Fortuna</span></span></li>
+<li><span class="node exist"><span class="url">/del-toro-waterfall-bajos-del-toro/</span><span class="meta">4 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">San Ramón</span><span class="meta">7 posts · 445 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/understanding-bus-schedules-and-routes-from-san-ramon-costa-rica/</span><span class="meta">276 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA free guide (email)</span></span></li>
+<li><span class="node exist"><span class="url">/san-ramon-costa-rica-travel-guide/</span><span class="meta">67 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/self-guided-city-tour-in-san-ramon-costa-rica/</span><span class="meta">34 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/resplendent-quetzal-in-san-ramon-costa-rica/</span><span class="meta">33 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/traditionals-festivals-san-ramon-costa-rica/</span><span class="meta">21 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/tasty-food-at-cafeteria-flory-san-ramon-of-alajuela/</span><span class="meta">12 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/los-quetzales-national-park/</span><span class="meta">2 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Volcanes</span><span class="meta">5 posts · 274 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/irazu-volcano/</span><span class="meta">91 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/rincon-de-la-vieja-national-park-exploring-like-a-keen-hiker/</span><span class="meta">73 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/how-do-you-get-to-poas-volcano/</span><span class="meta">58 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/how-to-drive-to-barva-volcano-without-getting-lost/</span><span class="meta">30 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/turrialba-volcano/</span><span class="meta">22 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Wildlife</span><span class="meta">6 posts · 393 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/ostional-wildlife-refuge-responsible-travel-guide/</span><span class="meta">124 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/macaws-in-costa-rica/</span><span class="meta">89 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/gandoca-manzanillo/</span><span class="meta">78 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/cahuita-costa-rica/</span><span class="meta">70 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/responsible-whale-watching-in-costa-rica/</span><span class="meta">28 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/carara-national-park-river-alligators/</span><span class="meta">4 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Cultura</span><span class="meta">15 posts · 827 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/7-things-must-understand-costa-rican-culture/</span><span class="meta">92 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/frustrating-facts-about-costa-rican-culture/</span><span class="meta">91 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/how-to-visit-the-fiesta-de-los-diablitos/</span><span class="meta">88 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/traditional-process-of-sugarcane/</span><span class="meta">88 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rica-organic-coffee-farm/</span><span class="meta">87 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/pura-vida-phrase-lifestyle/</span><span class="meta">86 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/sanatorio-duran-cradle-urban-legends-costa-rica/</span><span class="meta">73 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/costa-ricans-love-invading-personal-space/</span><span class="meta">63 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/17-most-popular-costa-rican-slangs/</span><span class="meta">49 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/one-berlin-at-costa-rican-mountains/</span><span class="meta">32 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rican-people-are-very-hospitable/</span><span class="meta">29 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/farming-cultural-tour-corso-lecheria/</span><span class="meta">27 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/guayabo-national-monument/</span><span class="meta">15 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/top-5-foods-in-costa-rica/</span><span class="meta">7 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/living-costa-rica-independence-day-tico/</span><span class="meta">0 clicks</span><span class="pill p-fix">corregir</span><span class="meta o">refrescar + meta</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Pacífico</span><span class="meta">1 posts · 24 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/manuel-antonio/</span><span class="meta">24 clicks</span><span class="pill p-keep">se queda</span></span></li>
+</ul></li>
+<li><span class="node exist"><span class="badge b-cl">Clúster</span><span class="t">Travel Tips</span><span class="meta">10 posts · 278 clicks</span></span>
+<ul>
+<li><span class="node exist"><span class="url">/altitude-sickness/</span><span class="meta">111 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">→ CTA ebook Chirripó</span></span></li>
+<li><span class="node exist"><span class="url">/money-costa-rica-first-time-traveller/</span><span class="meta">88 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/water-pollution-costa-rica-big-contradiction-real/</span><span class="meta">52 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/first-night-in-costa-rica-where-should-i-stay/</span><span class="meta">19 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/national-parks-in-costa-rica-see-how-easily-you-can-impact-nature-and-people/</span><span class="meta">4 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/ecolodge-rainforest-hacienda-baru/</span><span class="meta">3 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/what-everyone-ought-to-know-about-ecotourism-in-costa-rica/</span><span class="meta">1 clicks</span><span class="pill p-keep">se queda</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rica-travel-consulting-call/</span><span class="meta">0 clicks</span><span class="pill p-del">eliminar 301</span><span class="meta o">301 → /guides/</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rica-travel-costs-prices-guide/</span><span class="meta">0 clicks</span><span class="pill p-fix">corregir</span><span class="meta o">actualizar precios + meta</span></span></li>
+<li><span class="node exist"><span class="url">/coronavirus-costa-rica/</span><span class="meta">0 clicks</span><span class="pill p-del">eliminar 301</span><span class="meta o">301 → money guide</span></span></li>
+</ul></li>
+
+          </ul>
+        </li>
+
+        <li><span class="node exist"><span class="t">Páginas funcionales</span></span>
+          <ul>
+            <li><span class="node exist"><span class="url">/about-me/</span><span class="meta">12 clicks</span><span class="pill p-fix">corregir</span><span class="meta o">reescribir 1,200+ pal · schema Person</span></span></li>
+<li><span class="node exist"><span class="url">/start-here/</span><span class="meta">8 clicks</span><span class="pill p-fix">corregir</span><span class="meta o">reescribir Q&amp;A · puerta IA</span></span></li>
+<li><span class="node exist"><span class="url">/contact-us/</span><span class="meta">1 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">+ WhatsApp CTA</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rica-travel-partnerships/</span><span class="meta">1 clicks</span><span class="pill p-merge">fusionar 301</span><span class="meta o">absorber en /about-me/</span></span></li>
+<li><span class="node exist"><span class="url">/privacy-policy/</span><span class="meta">0 clicks</span><span class="pill p-keep">se queda</span><span class="meta o">actualizar p/ ecommerce</span></span></li>
+<li><span class="node exist"><span class="url">/costa-rica-map/</span><span class="meta">0 clicks</span><span class="pill p-merge">fusionar 301</span><span class="meta o">absorber en destinos + 301</span></span></li>
+            <li><span class="node new"><span class="t">Cancellation Policy</span><span class="url">/cancellation-policy/</span><span class="meta">NUEVA · políticas 24/48h/temporada por proveedor desde ACF</span></span></li>
+            <li><span class="node new"><span class="t">Terms &amp; Conditions</span><span class="url">/terms/</span><span class="meta">NUEVA · términos de compra ecommerce</span></span></li>
+          </ul>
+        </li>
+
+        <li><span class="node sys hot"><span class="t">Flujo de compra directo</span><span class="url">Book Now → /checkout/?add-to-cart={id} → /checkout/order-received/</span><span class="meta">sin cart visible · sin My Account · guest checkout · BAC Credomatic · order bump «Add a second day» · confirmación ofrece Packing List y Rent a Car</span></span></li>
+
+        <li><span class="node sys"><span class="t">Infraestructura SEO / AEO / GEO</span><span class="url">/llms.txt · /sitemap_index.xml</span><span class="meta">schema: Product · Article · FAQPage · Person · Organization · BreadcrumbList</span></span></li>
+
+        <li><span class="node sys"><span class="t">Sale del índice (0 clicks entre todas)</span></span>
+          <ul>
+            <li><span class="node sys"><span class="url">/author/liki/ · /author/rodrigo-explore-tikizia/ + 4 paginaciones</span><span class="pill p-noidx">noindex</span><span class="meta">Rank Math → desactivar archives de autor · autoría pasa a /about-me/ con schema Person</span></span></li>
+            <li><span class="node sys"><span class="url">8 categorías viejas del blog</span><span class="pill p-merge">301</span><span class="meta">cada una → su categoría consolidada</span></span></li>
+          </ul>
+        </li>
+
+      </ul>
+    </li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Redirects 301 — los únicos 16 del proyecto</h2>
+  <table>
+    <tr><th>Origen</th><th>Destino</th><th>Razón</th></tr>
+    <tr><td class="mono">/coronavirus-costa-rica/</td><td class="mono" style="color:var(--teal)">/costa-rica-travel-costs-prices-guide/</td><td class="mut">contenido obsoleto</td></tr>
+    <tr><td class="mono">/costa-rica-travel-consulting-call/</td><td class="mono" style="color:var(--teal)">/guides/</td><td class="mut">servicio descontinuado → intención comercial a ebooks</td></tr>
+    <tr><td class="mono">/costa-rica-map/</td><td class="mono" style="color:var(--teal)">/start-here/</td><td class="mut">thin content (132 palabras)</td></tr>
+    <tr><td class="mono">/costa-rica-travel-partnerships/</td><td class="mono" style="color:var(--teal)">/about-me/</td><td class="mut">se absorbe en About</td></tr>
+    <tr><td class="mono">/cerro-chirripo-city-guide/</td><td class="mono" style="color:var(--teal)">/complete-guide-hiking-cerro-chirripo-national-park/</td><td class="mut">canibalización con la guía fuerte (194 clicks)</td></tr>
+    <tr><td class="mono">/category/things-to-do/</td><td class="mono" style="color:var(--teal)">/category/national-parks-hiking/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/hiking-in-costa-rica/</td><td class="mono" style="color:var(--teal)">/category/national-parks-hiking/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/costa-rica-national-parks/</td><td class="mono" style="color:var(--teal)">/category/national-parks-hiking/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/costa-rica-waterfalls/</td><td class="mono" style="color:var(--teal)">/category/waterfalls/</td><td class="mut">renombrada</td></tr>
+    <tr><td class="mono">/category/costa-rica-photography/</td><td class="mono" style="color:var(--teal)">/category/wildlife-nature/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/about-costa-rica/</td><td class="mono" style="color:var(--teal)">/category/culture-pura-vida/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/travel-stories/</td><td class="mono" style="color:var(--teal)">/category/culture-pura-vida/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/costa-rica-travel-tips/</td><td class="mono" style="color:var(--teal)">/category/travel-tips/</td><td class="mut">renombrada</td></tr>
+    <tr><td class="mono">/category/transportation/</td><td class="mono" style="color:var(--teal)">/category/travel-tips/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/where-to-stay/</td><td class="mono" style="color:var(--teal)">/category/travel-tips/</td><td class="mut">consolidación</td></tr>
+    <tr><td class="mono">/category/off-the-beaten-path/</td><td class="mono" style="color:var(--teal)">/category/travel-tips/</td><td class="mut">consolidación</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Reglas de contenido para hub y atracciones</h2>
+  <p class="desc">Derivadas de la prueba de SERP real en el mercado objetivo. Cada regla tiene su evidencia.</p>
+  <table>
+    <tr><th>Regla</th><th>Evidencia</th></tr>
+    <tr><td><b>Título con número</b> — «15 Best Things to Do in La Fortuna»</td><td class="mut">Los que rankean: 15 Best · 17 Best · 7 Incredible · 5 Absolute Best · 6 Unique</td></tr>
+    <tr><td><b>Primera persona y opinión</b>, no voz corporativa</td><td class="mut">Todo el SERP son blogs personales; Reddit rankea #1 en Monteverde</td></tr>
+    <tr><td><b>Sección de lo que NO recomendás</b></td><td class="mut">«The good, mid, and bad of La Fortuna» (107 posts) posiciona; ningún competidor comercial lo hace</td></tr>
+    <tr><td><b>Fecha de actualización visible</b> y refresco periódico</td><td class="mut">Competidores con fechas feb / abr / jun / jul 2026 — posts mantenidos</td></tr>
+    <tr><td><b>H2 numerados y descriptivos</b></td><td class="mut">Los mejor posicionados obtienen sitelinks de sección</td></tr>
+    <tr><td><b>Credencial de guía local explícita</b></td><td class="mut">Los 12 competidores del SERP son extranjeros que visitaron el país</td></tr>
+  </table>
+  <div class="verdict"><b>Taxonomías a definir en WooCommerce:</b> <b>categoría</b> (hiking-trekking · nature-wildlife · cultural · adventure · combos) · <b>destino</b> como atributo de producto · <b>dificultad</b> en ACF (Easy · Moderate · Challenging) · <b>booking mode</b> en ACF (instant · on-request). El atributo de destino se define ahora aunque hoy solo tenga un valor: es lo que permite agregar zonas después sin migrar URLs.</div>
+</section>
+
+<footer>
+  <span>exploretikizia.com · Sitemap de lanzamiento · solo Fase 1</span>
+  <span>Rodrigo Santamaría × Javier · GSC · GA4 · Screaming Frog · Ahrefs US · prueba de SERP · Agosto 2026</span>
+</footer>
+
+</div></body></html>
