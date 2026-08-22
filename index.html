@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore TikiZia — Paquete de diseño para desarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0B1410; --bg2:#0E1A14; --surf:#13211B; --surf2:#182A22; --line:#22352C; --line2:#2E463A;
+ --text:#E9F1EB; --muted:#93A79A; --faint:#6B8175;
+ --ember:#F0801E; --ember-dim:#B85C10; --ember-soft:rgba(240,128,30,.12);
+ --green:#4FA96E; --green-soft:rgba(79,169,110,.13);
+ --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.narrow{max-width:840px;margin:0 auto;padding:0 30px}
+
+/* ---------- proto bar ---------- */
+.protobar{background:#071009;border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:9px 0}
+.protobar .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.protobar b{color:var(--ember);font-weight:500}
+
+/* ---------- SECTION LABEL (for Javier) ---------- */
+.seclabel{border-top:1px solid var(--line);background:linear-gradient(90deg, rgba(240,128,30,.07), transparent 60%);padding:9px 0}
+.seclabel .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.seclabel .num{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ember);font-weight:500;white-space:nowrap}
+.seclabel .name{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);font-weight:500}
+.seclabel .mod{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--faint)}
+.seclabel .mod::before{content:"módulo → ";color:var(--line2)}
+
+/* ---------- nav ---------- */
+.nav{background:rgba(11,20,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand .logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--text);letter-spacing:-.01em}
+.brand .logo small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--green);font-weight:400;text-transform:uppercase;margin-bottom:2px}
+.brand .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.nav ul{display:flex;gap:25px;list-style:none;font-size:14.5px}
+.nav ul a{color:var(--muted);padding:4px 0;border-bottom:1.5px solid transparent}
+.nav ul a:hover{color:var(--text);border-bottom-color:var(--ember)}
+.nav .cta{background:var(--ember);color:#0B1410;padding:11px 21px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.nav .cta:hover{background:#FF9436}
+@media(max-width:920px){.nav ul{display:none}}
+
+/* ---------- type ---------- */
+h1{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(38px,6.2vw,78px);line-height:.98;letter-spacing:-.035em;color:#fff}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.02em}
+h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.06;letter-spacing:-.028em;color:#fff}
+h2 .dim{color:var(--faint)}
+h3{font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;line-height:1.25;color:var(--text);letter-spacing:-.01em}
+p{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.lead{font-size:17.5px;color:var(--muted);line-height:1.6}
+section{padding:76px 0}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.head2{grid-template-columns:1fr;gap:16px}}
+.head2 p{font-size:14.5px}
+
+/* ---------- photo ---------- */
+.ph{position:relative;overflow:hidden;background:
+ radial-gradient(120% 90% at 25% 8%, rgba(120,190,150,.28), transparent 58%),
+ linear-gradient(165deg,#1D4A33 0%,#12301F 45%,#0A1A12 100%);display:flex;align-items:flex-end}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%, rgba(4,10,7,.7)),repeating-linear-gradient(118deg, rgba(255,255,255,.035) 0 2px, transparent 2px 10px)}
+.ph .cap{position:relative;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(233,241,235,.6);padding:11px 13px}
+.ph.v2{background:radial-gradient(120% 90% at 78% 12%, rgba(150,210,175,.24), transparent 58%),linear-gradient(150deg,#265C3F 0%,#163B28 55%,#0A1A12 100%)}
+.ph.v3{background:radial-gradient(110% 80% at 32% 82%, rgba(110,180,140,.22), transparent 60%),linear-gradient(200deg,#194B34 0%,#22573C 50%,#08150E 100%)}
+.ph.v4{background:radial-gradient(120% 90% at 62% 18%, rgba(220,170,110,.26), transparent 55%),linear-gradient(140deg,#5A4220 0%,#2E3A22 55%,#0B1710 100%)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.16s;font-family:'Archivo',sans-serif}
+.btn-primary{background:var(--ember);color:#0B1410;font-weight:700}
+.btn-primary:hover{background:#FF9436}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--green);color:#fff}
+.btn-block{width:100%}
+
+/* ---------- practical strip ---------- */
+.strip{background:var(--surf);border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:11px 0}
+.strip .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;text-align:center}
+.strip span::before{content:"✓ ";color:var(--green)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:
+ radial-gradient(90% 70% at 70% 10%, rgba(120,190,150,.22), transparent 60%),
+ linear-gradient(170deg,#173D2A 0%,#0E2419 50%,#0B1410 100%)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%, rgba(11,20,16,.92)),repeating-linear-gradient(118deg, rgba(255,255,255,.03) 0 2px, transparent 2px 11px)}
+.hero .inner{position:relative;z-index:2;padding:104px 0 84px;text-align:center}
+.hero h1{margin:20px auto 22px;max-width:16ch}
+.hero .lead{max-width:56ch;margin:0 auto}
+.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.hero .creds{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hero .creds span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
+.photo-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);position:absolute;bottom:14px;left:30px;z-index:3}
+
+/* ---------- marketing message ---------- */
+.msg{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.msg p{font-family:'Fraunces',serif;font-size:clamp(22px,2.9vw,34px);line-height:1.3;color:var(--text);font-weight:400;text-align:center;max-width:26ch;margin:0 auto}
+.msg p b{font-weight:600;color:#fff}
+.msg .sig{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--green);text-align:center;margin-top:20px}
+
+/* ---------- local knowledge ---------- */
+.local{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.local > div{padding:24px;border-right:1px solid var(--line)}
+.local > div:last-child{border-right:0}
+@media(max-width:860px){.local > div{border-right:0;border-bottom:1px solid var(--line)}}
+.local .term{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:20px;color:var(--ember);line-height:1.15;display:block}
+.local .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:7px 0 11px;display:block}
+.local p{font-size:14px;line-height:1.52}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:28px}
+.cat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:17px 18px;transition:.16s;display:block}
+.cat:hover{border-color:var(--green);transform:translateY(-2px)}
+.cat .n{font-weight:600;font-size:16px;color:var(--text);display:block}
+.cat .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:6px;display:block}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .ph{height:158px}
+.card .body{padding:16px 17px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .meta{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--faint);text-transform:uppercase}
+.card .desc{font-size:13.5px;color:var(--muted);line-height:1.5}
+.card .foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.price{font-family:'Archivo',sans-serif;font-size:23px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.02em}
+.price span{font-family:var(--mono);font-size:10px;color:var(--faint);display:block;margin-top:5px;letter-spacing:.04em;font-weight:400}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:500;width:fit-content}
+.t-instant{background:var(--green-soft);color:var(--green)}
+.t-kids{background:var(--ember-soft);color:var(--ember)}
+.t-kids::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
+.card .body .tag{display:inline-flex}
+.card .body{gap:8px}
+.t-instant::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.diff{display:inline-flex;align-items:center;gap:8px}
+.diff .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.diff .lbl b{color:var(--text);font-weight:600}
+
+/* ---------- MAP ---------- */
+.mapwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+@media(max-width:940px){.mapwrap{grid-template-columns:1fr;gap:28px}}
+.mapbox{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.cr-map{width:100%;height:auto;display:block}
+.cr-land{fill:#16281F;stroke:#2E463A;stroke-width:1.4;stroke-linejoin:round}
+.pin{cursor:pointer}
+.pin .dot{fill:var(--faint);transition:.18s}
+.pin .ring{fill:none;stroke:var(--faint);stroke-width:1.2;opacity:.4;transition:.18s}
+.pin .lab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase;transition:.18s}
+.pin:hover .dot,.pin.active .dot{fill:var(--ember)}
+.pin:hover .ring,.pin.active .ring{stroke:var(--ember);opacity:.9}
+.pin:hover .lab,.pin.active .lab{fill:#fff}
+.pin.live .dot{fill:var(--ember)}
+.pin.live .ring{stroke:var(--ember);opacity:.85}
+.pin.live .lab{fill:#fff;font-weight:500}
+.pulse{fill:none;stroke:var(--ember);stroke-width:1.4;opacity:0;animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{0%{r:7;opacity:.7}100%{r:24;opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+.destlist{display:grid;gap:10px}
+.dest{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:.16s;cursor:pointer}
+.dest:hover,.dest.active{border-color:var(--ember)}
+.dest .n{font-weight:600;font-size:15.5px;color:var(--text);display:block}
+.dest .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:4px;display:block}
+.dest .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st-live{background:var(--ember-soft);color:var(--ember)}
+.st-soon{background:rgba(147,167,154,.1);color:var(--faint)}
+
+/* ---------- founders ---------- */
+.f-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+@media(max-width:880px){.f-grid{grid-template-columns:1fr;gap:30px}}
+.f-photo{position:relative}
+.f-photo .ph{height:450px;border-radius:16px}
+.f-note{position:absolute;right:-18px;bottom:-20px;background:var(--surf2);border:1px solid var(--line2);border-left:3px solid var(--ember);border-radius:12px;padding:15px 18px;max-width:236px;font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;line-height:1.42;color:var(--text)}
+@media(max-width:880px){.f-note{position:static;margin-top:14px;max-width:100%}}
+.f-body p{font-size:16px;margin-bottom:15px}
+.pinline{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.pinline::before{content:"◆";color:var(--ember);font-size:8px}
+.f-names{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.f-names div{font-size:13.5px;color:var(--muted);max-width:26ch}
+.f-names b{display:block;font-family:'Archivo',sans-serif;font-size:16px;color:#fff;font-weight:600;margin-bottom:3px}
+
+/* ---------- guides ---------- */
+.guide{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.guide .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+
+/* ---------- subscribe ---------- */
+.band{background:linear-gradient(135deg,#16382A 0%,#0F251B 60%,#0B1410 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+@media(max-width:880px){.band-grid{grid-template-columns:1fr;gap:26px}}
+.subform{background:var(--surf);border:1px solid var(--line2);border-radius:14px;padding:24px}
+.subform label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+.subform input{width:100%;padding:13px 15px;border:1px solid var(--line2);border-radius:9px;font-family:'Archivo',sans-serif;font-size:15px;background:var(--bg2);color:var(--text)}
+.subform input::placeholder{color:var(--faint)}
+.subform .fine{font-size:12px;color:var(--faint);margin-top:11px;text-align:center}
+
+/* ---------- reviews ---------- */
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--text)}
+.stars{color:var(--ember);letter-spacing:2px;font-size:13px}
+.attrib{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:12px}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts > div{padding:20px 22px;border-right:1px solid var(--line)}
+.facts > div:last-child{border-right:0}
+@media(max-width:780px){.facts > div{border-right:0;border-bottom:1px solid var(--line)}}
+.facts .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.facts .v{font-weight:600;font-size:17px;color:#fff;line-height:1.25}
+.facts .v small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:5px}
+
+/* ---------- close ---------- */
+.close{text-align:center;background:linear-gradient(180deg,var(--bg) 0%,#0F2117 100%)}
+.close h2{max-width:15ch;margin:12px auto 16px}
+.close p{max-width:50ch;margin:0 auto 28px;font-size:16.5px}
+.close .sig{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--green);margin-top:30px}
+
+/* ---------- footer ---------- */
+footer.site{background:#071009;border-top:1px solid var(--line);padding:58px 0 26px}
+footer.site h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px;font-weight:500}
+footer.site ul{list-style:none;display:grid;gap:9px;font-size:14px}
+footer.site a{color:var(--muted)}
+footer.site a:hover{color:#fff}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+@media(max-width:840px){footer.site .cols{grid-template-columns:1fr 1fr;gap:26px}}
+footer.site .fine{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- shared additions ---------- */
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--faint);padding:22px 0 0}
+.crumb a:hover{color:var(--green)}
+.factbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.factbar > div{padding:18px 0;border-right:1px solid var(--line)}
+.factbar > div:last-child{border-right:0}
+.factbar .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.factbar .v{font-weight:700;font-size:19px;color:#fff;letter-spacing:-.02em}
+.factbar .v small{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:5px}
+.dl{display:grid;grid-template-columns:170px 1fr;gap:0}
+.dl dt{font-weight:600;font-size:14px;color:var(--text);padding:15px 0;border-top:1px solid var(--line)}
+.dl dd{font-size:14.5px;color:var(--muted);padding:15px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.dl{grid-template-columns:1fr}.dl dd{padding-top:0;border-top:0}}
+ul.chk,ul.crx{list-style:none;display:grid;gap:10px}
+ul.chk li,ul.crx li{position:relative;padding-left:24px;font-size:14.5px;color:var(--muted);line-height:1.5}
+ul.chk li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:700}
+ul.crx li::before{content:"\2715";position:absolute;left:0;color:var(--ember);font-weight:700}
+.sidebox{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sidebox h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.sidebox .row{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.sidebox .row:last-of-type{border-bottom:0}
+.sidebox .row .n{font-weight:600;font-size:14.5px;color:var(--text);display:block}
+.sidebox .row .c{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.05em;margin-top:3px;display:block}
+.sidebox .row.here .n{color:var(--ember)}
+.filters{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:14px}
+.frow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.frow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);width:82px;flex-shrink:0}
+.fchip{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);cursor:pointer;font-family:'Archivo',sans-serif}
+.fchip:hover{border-color:var(--green);color:var(--text)}
+.fchip.on{background:var(--ember);border-color:var(--ember);color:#0B1410;font-weight:600}
+.fchip.soon{opacity:.4;cursor:not-allowed}
+.bookrail{position:sticky;top:92px;background:var(--surf);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.bookrail .top{padding:20px 22px;border-bottom:1px solid var(--line)}
+.bookrail .was{font-family:var(--mono);font-size:12px;color:var(--faint);text-decoration:line-through}
+.bookrail .big{font-family:'Archivo',sans-serif;font-size:42px;font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1}
+.bookrail .per{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+.bookrail .save{display:inline-block;background:var(--ember);color:#0B1410;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:5px 11px;border-radius:999px;margin-top:12px}
+.bookrail .form{padding:20px 22px;display:grid;gap:13px}
+.fld label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.fld input,.fld select{width:100%;padding:11px 13px;border:1px solid var(--line2);border-radius:9px;background:var(--bg2);font-family:'Archivo',sans-serif;font-size:15px;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:13px;border-top:1px solid var(--line)}
+.total .r{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.micro{font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
+.postrow{display:grid;grid-template-columns:34px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line);transition:.15s}
+.postrow:hover{background:rgba(255,255,255,.02)}
+.postrow .num{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.postrow .t{font-weight:600;font-size:16px;color:var(--text);margin-bottom:3px}
+.postrow .d{font-size:13.5px;color:var(--muted)}
+.postrow .tagx{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(max-width:640px){.postrow{grid-template-columns:1fr;gap:6px}.postrow .tagx{justify-self:start}}
+.widgetbox{background:var(--surf);border:1px solid var(--line2);border-radius:16px;padding:22px}
+.widgetsim{background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:30px;text-align:center}
+.widgetsim .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:10px}
+.widgetsim .url{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:10px}
+.anchornav{position:sticky;top:70px;z-index:50;background:rgba(11,20,16,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.anchornav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:13px;padding-bottom:13px}
+.anchornav a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.anchornav a:hover,.anchornav a.on{color:var(--ember)}
+</style>
+</head>
+<body>
+<div class="protobar"><div class="wrap">
+ <span>Explore TikiZia &middot; <b>paquete de dise&ntilde;o</b> &mdash; 8 p&aacute;ginas, sistema oscuro unificado</span>
+ <span>Agosto 2026 &middot; Rodrigo &rarr; Javier</span>
+</div></div>
+
+<section style="padding:64px 0 44px"><div class="wrap">
+ <div class="eyebrow">Redise&ntilde;o exploretikizia.com &middot; Fase 1</div>
+ <h1 style="font-size:clamp(34px,5vw,58px);margin:16px 0 18px;max-width:20ch">Paquete de dise&ntilde;o <em>para desarrollo.</em></h1>
+ <p class="lead" style="max-width:62ch">Ocho p&aacute;ginas en un solo sistema visual. Todas comparten paleta, nav, footer y tipograf&iacute;a, y cada secci&oacute;n va rotulada con su nombre t&eacute;cnico y su funci&oacute;n en la estructura de copy. Los enlaces internos funcionan: se puede navegar el prototipo completo.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+  <span class="fchip" style="cursor:default">WordPress + Elementor Pro</span>
+  <span class="fchip" style="cursor:default">WooCommerce</span>
+  <span class="fchip" style="cursor:default">ACF Pro</span>
+  <span class="fchip" style="cursor:default">Rank Math</span>
+  <span class="fchip" style="cursor:default">BAC Credomatic</span>
+  <span class="fchip" style="cursor:default">AWeber</span>
+ </div>
+</div></section>
+
+<div class="factbar"><div class="wrap" style="display:contents">
+ <div style="padding-left:30px"><div class="k">P&aacute;ginas</div><div class="v">8</div></div>
+ <div style="padding-left:30px"><div class="k">Secciones rotuladas</div><div class="v">75</div></div>
+ <div style="padding-left:30px"><div class="k">Productos en cat&aacute;logo</div><div class="v">32</div></div>
+ <div style="padding-left:30px"><div class="k">Posts que no se tocan</div><div class="v">69</div></div>
+ <div style="padding-left:30px"><div class="k">Redirects 301</div><div class="v">16</div></div>
+</div></div>
+
+<section><div class="wrap">
+ <div class="head2"><div><div class="eyebrow">Las p&aacute;ginas</div>
+ <h2 style="margin-top:12px">Abrilas en orden, <span class="dim">o directo a la que necesit&aacute;s.</span></h2></div>
+ <p>Prioridad 1 son las que sostienen el lanzamiento. Prioridad 2 se pueden construir en paralelo o justo despu&eacute;s.</p></div>
+ <div class="grid g2">
+  <a class="card" href="home-dark.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--ember)">Priority 1</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">17 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Home</h3>
+   <p class="desc" style="font-size:14px">Portada. Hero, conocimiento local, cat&aacute;logo, mapa navegable de destinos, Chirrip&oacute;, gu&iacute;as, rent a car, journal, reviews y cierre.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">home-dark.html &rarr;</div>
+  </a>
+  <a class="card" href="la-fortuna.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--ember)">Priority 1</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">11 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Hub de destino &mdash; La Fortuna</h3>
+   <p class="desc" style="font-size:14px">P&aacute;gina pilar de Fase 1. Plantilla reutilizable para Monteverde, Chirrip&oacute;, Manuel Antonio y los dem&aacute;s destinos.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">la-fortuna.html &rarr;</div>
+  </a>
+  <a class="card" href="attraction-arenal-volcano.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--ember)">Priority 1</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">8 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Atracci&oacute;n &mdash; Arenal Volcano</h3>
+   <p class="desc" style="font-size:14px">Miniguía de lugar, un nivel bajo el hub. Plantilla para las otras cuatro atracciones de La Fortuna.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">attraction-arenal-volcano.html &rarr;</div>
+  </a>
+  <a class="card" href="tours.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--ember)">Priority 1</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">4 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Listado de tours</h3>
+   <p class="desc" style="font-size:14px">Cat&aacute;logo WooCommerce con filtros de destino, categor&iacute;a, dificultad, duraci&oacute;n y p&uacute;blico.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">tours.html &rarr;</div>
+  </a>
+  <a class="card" href="tour-arenal-volcano-hike.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--ember)">Priority 1</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">8 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Ficha de tour</h3>
+   <p class="desc" style="font-size:14px">Producto individual con booking rail sticky, m&oacute;dulos condicionales y checkout directo.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">tour-arenal-volcano-hike.html &rarr;</div>
+  </a>
+  <a class="card" href="rent-a-car.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--muted)">Priority 2</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">9 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Rent a Car</h3>
+   <p class="desc" style="font-size:14px">Landing con el widget de Adobe embebido y las cinco secciones H2 que capturan el cl&uacute;ster de keywords.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">rent-a-car.html &rarr;</div>
+  </a>
+  <a class="card" href="journal.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--muted)">Priority 2</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">6 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">Journal</h3>
+   <p class="desc" style="font-size:14px">&Iacute;ndice del blog. Los 69 posts existentes agrupados por cl&uacute;ster tem&aacute;tico, URLs intactas.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">journal.html &rarr;</div>
+  </a>
+  <a class="card" href="about.html" style="padding:24px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px">
+    <span class="tag" style="background:rgba(240,128,30,.12);color:var(--muted)">Priority 2</span>
+    <span style="font-family:var(--mono);font-size:10.5px;color:var(--faint)">12 secciones</span>
+   </div>
+   <h3 style="font-size:20px;margin-bottom:8px">About Us</h3>
+   <p class="desc" style="font-size:14px">Historia, el pivot a gu&iacute;a de viaje digital, prensa, valores y favoritos familiares.</p>
+   <div style="margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.06em">about.html &rarr;</div>
+  </a>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="head2"><div><div class="eyebrow">Documentaci&oacute;n</div>
+ <h2 style="margin-top:12px">El sitemap <span class="dim">que ordena todo esto.</span></h2></div>
+ <p>Estructura de URLs, taxonom&iacute;as, redirects y checklist de QA. Es la fuente de verdad; los mockups son la expresi&oacute;n visual de ese documento.</p></div>
+ <a class="postrow" href="sitemap-lanzamiento-exploretikizia-index.html" style="border-top:1px solid var(--line)">
+  <span class="num">01</span>
+  <span><span class="t">Sitemap de lanzamiento &mdash; Fase 1</span><span class="d">&Aacute;rbol completo, 16 redirects 301, noindex, taxonom&iacute;as y las 7 plantillas de Elementor</span></span>
+  <span class="tagx">Abrir &rarr;</span></a>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head2"><div><div class="eyebrow">C&oacute;mo leer los mockups</div>
+ <h2 style="margin-top:12px">Tres cosas <span class="dim">antes de empezar.</span></h2></div></div>
+ <div class="grid g3">
+  <div class="card" style="padding:24px"><div class="eyebrow" style="margin-bottom:10px">01</div>
+   <h3 style="font-size:18px;margin-bottom:9px">Cada secci&oacute;n va rotulada</h3>
+   <p class="desc" style="font-size:14px">La barra naranja sobre cada bloque trae el n&uacute;mero, el nombre t&eacute;cnico de la secci&oacute;n y su funci&oacute;n en la estructura de copy. Es el mapa de construcci&oacute;n.</p></div>
+  <div class="card" style="padding:24px"><div class="eyebrow" style="margin-bottom:10px">02</div>
+   <h3 style="font-size:18px;margin-bottom:9px">Los enlaces llevan la URL real</h3>
+   <p class="desc" style="font-size:14px">Pas&aacute; el cursor sobre cualquier enlace: el atributo <code style="font-family:var(--mono);font-size:12px;color:var(--green)">title</code> muestra la URL definitiva del sitemap, no la del archivo de prototipo.</p></div>
+  <div class="card" style="padding:24px"><div class="eyebrow" style="margin-bottom:10px">03</div>
+   <h3 style="font-size:18px;margin-bottom:9px">Las fotos son placeholders</h3>
+   <p class="desc" style="font-size:14px">Cada bloque de imagen indica qu&eacute; foto va en ese lugar. Con fondo oscuro la calidad fotogr&aacute;fica es cr&iacute;tica: hay que resolverla antes de publicar.</p></div>
+ </div>
+</div></section>
+
+<section class="close" style="padding:70px 0">
+ <div class="narrow" style="max-width:840px;margin:0 auto;padding:0 30px;text-align:center">
+  <div class="eyebrow">Pendiente de definir</div>
+  <h2 style="max-width:22ch;margin:12px auto 16px">Tres decisiones antes de construir.</h2>
+  <p style="max-width:56ch;margin:0 auto 8px">A&ntilde;o de fundaci&oacute;n para el tagline &middot; sesi&oacute;n fotogr&aacute;fica de los 32 tours &middot; reparto de keywords con arenalvolcanonationalpark.com</p>
+  <p class="sig" style="margin-top:26px">&mdash; Rodrigo Santamar&iacute;a</p>
+ </div>
+</section>
+
+<footer class="site"><div class="wrap">
+ <div class="fine" style="margin-top:0;border-top:0">
+  <span>Explore TikiZia &middot; paquete de dise&ntilde;o Fase 1 &middot; agosto 2026</span>
+  <span>Prototipos &mdash; no es un sitio en producci&oacute;n</span>
+ </div>
+</div></footer>
+</body></html>
