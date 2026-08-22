@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arenal Volcano National Park — entry, trails and how to visit | Explore TikiZia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0B1410; --bg2:#0E1A14; --surf:#13211B; --surf2:#182A22; --line:#22352C; --line2:#2E463A;
+ --text:#E9F1EB; --muted:#93A79A; --faint:#6B8175;
+ --ember:#F0801E; --ember-dim:#B85C10; --ember-soft:rgba(240,128,30,.12);
+ --green:#4FA96E; --green-soft:rgba(79,169,110,.13);
+ --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.narrow{max-width:840px;margin:0 auto;padding:0 30px}
+
+/* ---------- proto bar ---------- */
+.protobar{background:#071009;border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:9px 0}
+.protobar .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.protobar b{color:var(--ember);font-weight:500}
+
+/* ---------- SECTION LABEL (for Javier) ---------- */
+.seclabel{border-top:1px solid var(--line);background:linear-gradient(90deg, rgba(240,128,30,.07), transparent 60%);padding:9px 0}
+.seclabel .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.seclabel .num{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ember);font-weight:500;white-space:nowrap}
+.seclabel .name{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);font-weight:500}
+.seclabel .mod{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--faint)}
+.seclabel .mod::before{content:"módulo → ";color:var(--line2)}
+
+/* ---------- nav ---------- */
+.nav{background:rgba(11,20,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand .logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--text);letter-spacing:-.01em}
+.brand .logo small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--green);font-weight:400;text-transform:uppercase;margin-bottom:2px}
+.brand .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.nav ul{display:flex;gap:25px;list-style:none;font-size:14.5px}
+.nav ul a{color:var(--muted);padding:4px 0;border-bottom:1.5px solid transparent}
+.nav ul a:hover{color:var(--text);border-bottom-color:var(--ember)}
+.nav .cta{background:var(--ember);color:#0B1410;padding:11px 21px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.nav .cta:hover{background:#FF9436}
+@media(max-width:920px){.nav ul{display:none}}
+
+/* ---------- type ---------- */
+h1{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(38px,6.2vw,78px);line-height:.98;letter-spacing:-.035em;color:#fff}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.02em}
+h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.06;letter-spacing:-.028em;color:#fff}
+h2 .dim{color:var(--faint)}
+h3{font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;line-height:1.25;color:var(--text);letter-spacing:-.01em}
+p{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.lead{font-size:17.5px;color:var(--muted);line-height:1.6}
+section{padding:76px 0}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.head2{grid-template-columns:1fr;gap:16px}}
+.head2 p{font-size:14.5px}
+
+/* ---------- photo ---------- */
+.ph{position:relative;overflow:hidden;background:
+ radial-gradient(120% 90% at 25% 8%, rgba(120,190,150,.28), transparent 58%),
+ linear-gradient(165deg,#1D4A33 0%,#12301F 45%,#0A1A12 100%);display:flex;align-items:flex-end}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%, rgba(4,10,7,.7)),repeating-linear-gradient(118deg, rgba(255,255,255,.035) 0 2px, transparent 2px 10px)}
+.ph .cap{position:relative;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(233,241,235,.6);padding:11px 13px}
+.ph.v2{background:radial-gradient(120% 90% at 78% 12%, rgba(150,210,175,.24), transparent 58%),linear-gradient(150deg,#265C3F 0%,#163B28 55%,#0A1A12 100%)}
+.ph.v3{background:radial-gradient(110% 80% at 32% 82%, rgba(110,180,140,.22), transparent 60%),linear-gradient(200deg,#194B34 0%,#22573C 50%,#08150E 100%)}
+.ph.v4{background:radial-gradient(120% 90% at 62% 18%, rgba(220,170,110,.26), transparent 55%),linear-gradient(140deg,#5A4220 0%,#2E3A22 55%,#0B1710 100%)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.16s;font-family:'Archivo',sans-serif}
+.btn-primary{background:var(--ember);color:#0B1410;font-weight:700}
+.btn-primary:hover{background:#FF9436}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--green);color:#fff}
+.btn-block{width:100%}
+
+/* ---------- practical strip ---------- */
+.strip{background:var(--surf);border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:11px 0}
+.strip .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;text-align:center}
+.strip span::before{content:"✓ ";color:var(--green)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:
+ radial-gradient(90% 70% at 70% 10%, rgba(120,190,150,.22), transparent 60%),
+ linear-gradient(170deg,#173D2A 0%,#0E2419 50%,#0B1410 100%)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%, rgba(11,20,16,.92)),repeating-linear-gradient(118deg, rgba(255,255,255,.03) 0 2px, transparent 2px 11px)}
+.hero .inner{position:relative;z-index:2;padding:104px 0 84px;text-align:center}
+.hero h1{margin:20px auto 22px;max-width:16ch}
+.hero .lead{max-width:56ch;margin:0 auto}
+.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.hero .creds{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hero .creds span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
+.photo-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);position:absolute;bottom:14px;left:30px;z-index:3}
+
+/* ---------- marketing message ---------- */
+.msg{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.msg p{font-family:'Fraunces',serif;font-size:clamp(22px,2.9vw,34px);line-height:1.3;color:var(--text);font-weight:400;text-align:center;max-width:26ch;margin:0 auto}
+.msg p b{font-weight:600;color:#fff}
+.msg .sig{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--green);text-align:center;margin-top:20px}
+
+/* ---------- local knowledge ---------- */
+.local{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.local > div{padding:24px;border-right:1px solid var(--line)}
+.local > div:last-child{border-right:0}
+@media(max-width:860px){.local > div{border-right:0;border-bottom:1px solid var(--line)}}
+.local .term{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:20px;color:var(--ember);line-height:1.15;display:block}
+.local .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:7px 0 11px;display:block}
+.local p{font-size:14px;line-height:1.52}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:28px}
+.cat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:17px 18px;transition:.16s;display:block}
+.cat:hover{border-color:var(--green);transform:translateY(-2px)}
+.cat .n{font-weight:600;font-size:16px;color:var(--text);display:block}
+.cat .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:6px;display:block}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .ph{height:158px}
+.card .body{padding:16px 17px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .meta{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--faint);text-transform:uppercase}
+.card .desc{font-size:13.5px;color:var(--muted);line-height:1.5}
+.card .foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.price{font-family:'Archivo',sans-serif;font-size:23px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.02em}
+.price span{font-family:var(--mono);font-size:10px;color:var(--faint);display:block;margin-top:5px;letter-spacing:.04em;font-weight:400}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:500;width:fit-content}
+.t-instant{background:var(--green-soft);color:var(--green)}
+.t-kids{background:var(--ember-soft);color:var(--ember)}
+.t-kids::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
+.card .body .tag{display:inline-flex}
+.card .body{gap:8px}
+.t-instant::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.diff{display:inline-flex;align-items:center;gap:8px}
+.diff .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.diff .lbl b{color:var(--text);font-weight:600}
+
+/* ---------- MAP ---------- */
+.mapwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+@media(max-width:940px){.mapwrap{grid-template-columns:1fr;gap:28px}}
+.mapbox{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.cr-map{width:100%;height:auto;display:block}
+.cr-land{fill:#16281F;stroke:#2E463A;stroke-width:1.4;stroke-linejoin:round}
+.pin{cursor:pointer}
+.pin .dot{fill:var(--faint);transition:.18s}
+.pin .ring{fill:none;stroke:var(--faint);stroke-width:1.2;opacity:.4;transition:.18s}
+.pin .lab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase;transition:.18s}
+.pin:hover .dot,.pin.active .dot{fill:var(--ember)}
+.pin:hover .ring,.pin.active .ring{stroke:var(--ember);opacity:.9}
+.pin:hover .lab,.pin.active .lab{fill:#fff}
+.pin.live .dot{fill:var(--ember)}
+.pin.live .ring{stroke:var(--ember);opacity:.85}
+.pin.live .lab{fill:#fff;font-weight:500}
+.pulse{fill:none;stroke:var(--ember);stroke-width:1.4;opacity:0;animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{0%{r:7;opacity:.7}100%{r:24;opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+.destlist{display:grid;gap:10px}
+.dest{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:.16s;cursor:pointer}
+.dest:hover,.dest.active{border-color:var(--ember)}
+.dest .n{font-weight:600;font-size:15.5px;color:var(--text);display:block}
+.dest .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:4px;display:block}
+.dest .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st-live{background:var(--ember-soft);color:var(--ember)}
+.st-soon{background:rgba(147,167,154,.1);color:var(--faint)}
+
+/* ---------- founders ---------- */
+.f-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+@media(max-width:880px){.f-grid{grid-template-columns:1fr;gap:30px}}
+.f-photo{position:relative}
+.f-photo .ph{height:450px;border-radius:16px}
+.f-note{position:absolute;right:-18px;bottom:-20px;background:var(--surf2);border:1px solid var(--line2);border-left:3px solid var(--ember);border-radius:12px;padding:15px 18px;max-width:236px;font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;line-height:1.42;color:var(--text)}
+@media(max-width:880px){.f-note{position:static;margin-top:14px;max-width:100%}}
+.f-body p{font-size:16px;margin-bottom:15px}
+.pinline{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.pinline::before{content:"◆";color:var(--ember);font-size:8px}
+.f-names{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.f-names div{font-size:13.5px;color:var(--muted);max-width:26ch}
+.f-names b{display:block;font-family:'Archivo',sans-serif;font-size:16px;color:#fff;font-weight:600;margin-bottom:3px}
+
+/* ---------- guides ---------- */
+.guide{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.guide .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+
+/* ---------- subscribe ---------- */
+.band{background:linear-gradient(135deg,#16382A 0%,#0F251B 60%,#0B1410 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+@media(max-width:880px){.band-grid{grid-template-columns:1fr;gap:26px}}
+.subform{background:var(--surf);border:1px solid var(--line2);border-radius:14px;padding:24px}
+.subform label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+.subform input{width:100%;padding:13px 15px;border:1px solid var(--line2);border-radius:9px;font-family:'Archivo',sans-serif;font-size:15px;background:var(--bg2);color:var(--text)}
+.subform input::placeholder{color:var(--faint)}
+.subform .fine{font-size:12px;color:var(--faint);margin-top:11px;text-align:center}
+
+/* ---------- reviews ---------- */
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--text)}
+.stars{color:var(--ember);letter-spacing:2px;font-size:13px}
+.attrib{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:12px}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts > div{padding:20px 22px;border-right:1px solid var(--line)}
+.facts > div:last-child{border-right:0}
+@media(max-width:780px){.facts > div{border-right:0;border-bottom:1px solid var(--line)}}
+.facts .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.facts .v{font-weight:600;font-size:17px;color:#fff;line-height:1.25}
+.facts .v small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:5px}
+
+/* ---------- close ---------- */
+.close{text-align:center;background:linear-gradient(180deg,var(--bg) 0%,#0F2117 100%)}
+.close h2{max-width:15ch;margin:12px auto 16px}
+.close p{max-width:50ch;margin:0 auto 28px;font-size:16.5px}
+.close .sig{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--green);margin-top:30px}
+
+/* ---------- footer ---------- */
+footer.site{background:#071009;border-top:1px solid var(--line);padding:58px 0 26px}
+footer.site h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px;font-weight:500}
+footer.site ul{list-style:none;display:grid;gap:9px;font-size:14px}
+footer.site a{color:var(--muted)}
+footer.site a:hover{color:#fff}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+@media(max-width:840px){footer.site .cols{grid-template-columns:1fr 1fr;gap:26px}}
+footer.site .fine{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- shared additions ---------- */
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--faint);padding:22px 0 0}
+.crumb a:hover{color:var(--green)}
+.factbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.factbar > div{padding:18px 0;border-right:1px solid var(--line)}
+.factbar > div:last-child{border-right:0}
+.factbar .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.factbar .v{font-weight:700;font-size:19px;color:#fff;letter-spacing:-.02em}
+.factbar .v small{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:5px}
+.dl{display:grid;grid-template-columns:170px 1fr;gap:0}
+.dl dt{font-weight:600;font-size:14px;color:var(--text);padding:15px 0;border-top:1px solid var(--line)}
+.dl dd{font-size:14.5px;color:var(--muted);padding:15px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.dl{grid-template-columns:1fr}.dl dd{padding-top:0;border-top:0}}
+ul.chk,ul.crx{list-style:none;display:grid;gap:10px}
+ul.chk li,ul.crx li{position:relative;padding-left:24px;font-size:14.5px;color:var(--muted);line-height:1.5}
+ul.chk li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:700}
+ul.crx li::before{content:"\2715";position:absolute;left:0;color:var(--ember);font-weight:700}
+.sidebox{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sidebox h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.sidebox .row{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.sidebox .row:last-of-type{border-bottom:0}
+.sidebox .row .n{font-weight:600;font-size:14.5px;color:var(--text);display:block}
+.sidebox .row .c{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.05em;margin-top:3px;display:block}
+.sidebox .row.here .n{color:var(--ember)}
+.filters{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:14px}
+.frow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.frow .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);width:82px;flex-shrink:0}
+.fchip{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);cursor:pointer;font-family:'Archivo',sans-serif}
+.fchip:hover{border-color:var(--green);color:var(--text)}
+.fchip.on{background:var(--ember);border-color:var(--ember);color:#0B1410;font-weight:600}
+.fchip.soon{opacity:.4;cursor:not-allowed}
+.bookrail{position:sticky;top:92px;background:var(--surf);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.bookrail .top{padding:20px 22px;border-bottom:1px solid var(--line)}
+.bookrail .was{font-family:var(--mono);font-size:12px;color:var(--faint);text-decoration:line-through}
+.bookrail .big{font-family:'Archivo',sans-serif;font-size:42px;font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1}
+.bookrail .per{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+.bookrail .save{display:inline-block;background:var(--ember);color:#0B1410;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:5px 11px;border-radius:999px;margin-top:12px}
+.bookrail .form{padding:20px 22px;display:grid;gap:13px}
+.fld label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.fld input,.fld select{width:100%;padding:11px 13px;border:1px solid var(--line2);border-radius:9px;background:var(--bg2);font-family:'Archivo',sans-serif;font-size:15px;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:13px;border-top:1px solid var(--line)}
+.total .r{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.micro{font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
+.postrow{display:grid;grid-template-columns:34px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line);transition:.15s}
+.postrow:hover{background:rgba(255,255,255,.02)}
+.postrow .num{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.postrow .t{font-weight:600;font-size:16px;color:var(--text);margin-bottom:3px}
+.postrow .d{font-size:13.5px;color:var(--muted)}
+.postrow .tagx{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(max-width:640px){.postrow{grid-template-columns:1fr;gap:6px}.postrow .tagx{justify-self:start}}
+.widgetbox{background:var(--surf);border:1px solid var(--line2);border-radius:16px;padding:22px}
+.widgetsim{background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:30px;text-align:center}
+.widgetsim .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:10px}
+.widgetsim .url{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:10px}
+.anchornav{position:sticky;top:70px;z-index:50;background:rgba(11,20,16,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.anchornav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:13px;padding-bottom:13px}
+.anchornav a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.anchornav a:hover,.anchornav a.on{color:var(--ember)}
+</style>
+</head>
+<body>
+<div class="protobar"><div class="wrap"><span>Explore TikiZia &middot; <b>Attraction page &mdash; Arenal Volcano</b> &middot; un nivel bajo el hub</span><span>Design mockup &middot; not a live site</span></div></div>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 01</span><span class="name">Header / Nav</span><span class="mod">&Aacute;rea de primer impacto &mdash; Logo + Tagline | Men&uacute;</span></div></div>
+<header class="nav"><div class="wrap">
+  <a href="home-dark.html" class="brand">
+    <span class="logo"><small>Explore</small>TikiZia</span>
+    <span class="tag">Costa Rican owned &middot; San Ram&oacute;n</span>
+  </a>
+  <ul>
+    <li><a href="tours.html" title="/tours/">Tours</a></li>
+    <li><a href="la-fortuna.html" title="/la-fortuna/" style="color:var(--text);border-bottom-color:var(--ember)">Destinations</a></li>
+    <li><a href="home-dark.html#chirripo" title="/guides/chirripo-hike-logistics-guide/">Chirrip&oacute;</a></li>
+    <li><a href="home-dark.html#guides" title="/guides/">Guides</a></li>
+    <li><a href="rent-a-car.html" title="/rent-a-car/">Rent a car</a></li>
+    <li><a href="journal.html" title="/blog/">Journal</a></li>
+    <li><a href="about.html" title="/about-me/">About</a></li>
+  </ul>
+  <a href="tours.html" class="cta">Browse tours</a>
+</div></header>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 02</span><span class="name">Hero</span><span class="mod">P&aacute;gina de atracci&oacute;n &mdash; un nivel bajo el hub &middot; arenal 1968 &middot; 300 &middot; KD 1</span></div></div>
+<section style="padding:34px 0 0"><div class="wrap">
+<div class="crumb"><a href="home-dark.html">Home</a> / <a href="la-fortuna.html">La Fortuna &amp; Arenal</a> / Arenal Volcano</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:24px">
+ <div>
+  <div class="eyebrow">Attraction</div>
+  <h1 style="font-size:clamp(32px,4.6vw,54px);margin:14px 0 18px">Arenal Volcano<br><em>National Park.</em></h1>
+  <p class="lead" style="max-width:50ch">A near-perfect cone that erupted continuously from 1968 to 2010 and has been quiet since. The park protects the old lava fields on its western side &mdash; walkable, well signposted, and far emptier than the viewpoints people photograph it from.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+   <a href="#tours" class="btn btn-primary">See the 3 tours here &rarr;</a>
+   <a href="#visiting" class="btn btn-ghost">Go on your own</a>
+  </div>
+ </div>
+ <div>
+  <div class="ph" style="height:330px;border-radius:16px"><span class="cap">Photo &middot; The cone from inside the park</span></div>
+  <p style="font-size:12.5px;margin-top:10px;color:var(--faint)">Clear mornings are the rule; clear afternoons are not.</p>
+ </div>
+</div>
+</div></section>
+<div class="factbar"><div class="wrap" style="display:contents">
+ <div style="padding-left:30px"><div class="k">Entry</div><div class="v">$15<small>adult</small></div></div>
+ <div style="padding-left:30px"><div class="k">Open</div><div class="v">08:00<small>&ndash; 16:00</small></div></div>
+ <div style="padding-left:30px"><div class="k">Time needed</div><div class="v">2&ndash;4 h</div></div>
+ <div style="padding-left:30px"><div class="k">Difficulty</div><div class="v">Easy<small>1 of 5</small></div></div>
+ <div style="padding-left:30px"><div class="k">From town</div><div class="v">25 min<small>by car</small></div></div>
+</div></div>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 03</span><span class="name">Visiting (practical) + Sidebar</span><span class="mod">Contenido gratuito &mdash; el detalle que captura la b&uacute;squeda informacional</span></div></div>
+<section id="visiting"><div class="wrap">
+<div style="display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:start">
+ <div>
+  <div class="eyebrow">Visiting</div>
+  <h2 style="margin:12px 0 18px">Everything you need <span class="dim">before you drive out.</span></h2>
+  <p style="font-size:16px;max-width:60ch;margin-bottom:8px">The park has two sectors and most first-time visitors go to the wrong one. This is the practical detail, free, on the page &mdash; the $10 guide exists for the days we're not with you, not to hide the basics behind a paywall.</p>
+  <dl class="dl">
+   <dt>Which sector</dt><dd>The <b style="color:var(--text)">Peninsula sector</b> holds the trails and the lava flow. The privately run Arenal 1968 trails are next door and charge separately &mdash; good, but not the national park.</dd>
+   <dt>When to arrive</dt><dd>At opening. The cone is usually clear until around 10:00 and clouded by early afternoon. Rangers stop admitting at 14:30.</dd>
+   <dt>Getting there</dt><dd>25 minutes west of La Fortuna on Route 142, then a signposted gravel access road. Any hire car manages it in dry season. There is no public bus to the gate.</dd>
+   <dt>Paying</dt><dd>Card at the ranger station. Bring some cash anyway &mdash; connectivity at the gate is not reliable.</dd>
+   <dt>Guide or not</dt><dd>The trails are self-guided and signposted. A naturalist guide is what turns a walk into wildlife &mdash; they carry the scope and they see what you cannot.</dd>
+  </dl>
+ </div>
+ <div><div class="sidebox">
+ <h4>In this destination</h4>
+ <a class="row here" href="attraction-arenal-volcano.html"><span class="n">Arenal Volcano</span><span class="c">You are here</span></a>
+ <a class="row" href="#"><span class="n">La Fortuna Waterfall</span><span class="c">500 steps &middot; $18</span></a>
+ <a class="row" href="#"><span class="n">Hanging Bridges</span><span class="c">Canopy trail &middot; $26</span></a>
+ <a class="row" href="#"><span class="n">R&iacute;o Celeste</span><span class="c">Full day &middot; $12</span></a>
+ <a class="row" href="#"><span class="n">Ca&ntilde;o Negro</span><span class="c">Boat safari</span></a>
+ <a href="la-fortuna.html" class="btn btn-ghost btn-block" style="margin-top:16px;font-size:14px;padding:11px">All of La Fortuna</a>
+</div>
+<div class="sidebox" style="margin-top:16px;background:linear-gradient(135deg,#16382A,#0F251B);border-color:var(--line2)">
+ <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:10px">Step 2 &middot; $10</div>
+ <h3 style="font-size:17px;margin-bottom:8px">La Fortuna Self-Guided Guide</h3>
+ <p style="font-size:13.5px;margin-bottom:14px">All five attractions, in the order that doesn't waste a morning.</p>
+ <a href="home-dark.html#guides" class="btn btn-primary btn-block" style="font-size:14px;padding:11px">Buy the guide</a>
+ <input type="email" placeholder="you@example.com" style="width:100%;margin-top:12px;padding:11px 13px;border:1px solid var(--line2);border-radius:9px;background:var(--bg2);color:var(--text);font-family:'Archivo',sans-serif;font-size:14px">
+ <button class="btn btn-ghost btn-block" style="margin-top:8px;font-size:14px;padding:11px">Free packing list</button>
+</div></div>
+</div>
+</div></section>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 04</span><span class="name">The Trails</span><span class="mod">Detalle de senderos &mdash; long-tail y utilidad real</span></div></div>
+<section style="padding-top:0"><div class="wrap">
+<div class="head2"><div><div class="eyebrow">The trails</div>
+<h2 style="margin-top:12px">Three walks, <span class="dim">and which one to pick.</span></h2></div>
+<p>All three start from the same car park. Together they take about four hours; any one of them takes about an hour.</p></div>
+<div style="display:grid;grid-template-columns:.34fr .66fr;gap:34px;align-items:start">
+ <div class="ph v3" style="height:280px;border-radius:14px"><span class="cap">Photo &middot; El Ceibo trail</span></div>
+ <div>
+  <div class="postrow" style="border-top:0"><span class="num">01</span><span><span class="t">El Ceibo &middot; 1.8 km</span><span class="d">Through secondary forest to a ceibo tree several hundred years old. Flat, shaded, and the best of the three for birds and sloths. Around an hour.</span></span><span class="tagx">Easiest</span></div>
+  <div class="postrow"><span class="num">02</span><span><span class="t">Las Coladas &middot; 2 km</span><span class="d">Out onto the 1968 lava flow itself. Loose black rock underfoot, no shade at all, and the closest you get to the cone. Bring water and a hat.</span></span><span class="tagx">The lava</span></div>
+  <div class="postrow"><span class="num">03</span><span><span class="t">Los Miradores &middot; 1.2 km</span><span class="d">Short spur to the lake viewpoint over Laguna de Arenal. Do it last, when the volcano has clouded over and there's nothing left to see of the cone.</span></span><span class="tagx">Viewpoint</span></div>
+ </div>
+</div>
+</div></section>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 05</span><span class="name">Worth Knowing</span><span class="mod">Secci&oacute;n de honestidad &mdash; el diferenciador frente a blogs y OTAs</span></div></div>
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="head2"><div><div class="eyebrow">Worth knowing</div>
+<h2 style="margin-top:12px">Two things <span class="dim">nobody mentions.</span></h2></div>
+<p>If you only take two facts from this page, take these.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:34px">
+ <ul class="crx">
+  <li><b style="color:var(--text)">You will not see lava.</b> The volcano stopped erupting in 2010. Anyone selling you a "lava tour" is selling you a walk on rock that cooled decades ago.</li>
+  <li><b style="color:var(--text)">The cone is often invisible.</b> It makes its own weather. If it's clear when you wake up, change your plan and go that morning.</li>
+ </ul>
+ <ul class="chk">
+  <li><b style="color:var(--text)">The park is the quiet option.</b> Most visitors photograph the volcano from the road and never pay to walk under it. Inside, you'll have long stretches of trail to yourself.</li>
+  <li><b style="color:var(--text)">Kid-friendly, with one caveat.</b> El Ceibo is fine for small children. Las Coladas, on open lava with no shade, is not &mdash; we learned that with ours.</li>
+ </ul>
+</div>
+</div></section>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 06</span><span class="name">Tours Here</span><span class="mod">Cat&aacute;logo filtrado por atracci&oacute;n &mdash; mismos productos, misma URL</span></div></div>
+<section id="tours"><div class="wrap">
+<div class="head2"><div><div class="eyebrow">Tours here</div>
+<h2 style="margin-top:12px">Three ways to do <span class="dim">this one with us.</span></h2></div>
+<p>Same products as the main catalogue, filtered to this attraction. The combo is the only one that leaves the park.</p></div>
+<div class="grid g3">
+<a class="card" href="tour-arenal-volcano-hike.html">
+ <div class="ph "><span class="cap">Photo &middot; Arenal Volcano Park Expedition</span></div>
+ <div class="body">
+  <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="tag t-instant">Instant confirmation</span></div>
+  <h3>Arenal Volcano Park Expedition</h3>
+  <div class="meta">Half day &middot; Naturalist guide &middot; Easy</div>
+  <p class="desc">The full park circuit with a guide who carries a spotting scope. The version we send our own visitors on.</p>
+  <div class="foot"><div class="price">$66<span>Adult &middot; child $45</span></div>
+   <span class="diff"><svg width="72" height="23" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15 L79,25 L1,25 Z" fill="#93A79A" opacity=".16"/><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15" fill="none" stroke="#93A79A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Easy</b></span></span></div>
+ </div></a>
+<a class="card" href="tour-arenal-volcano-hike.html">
+ <div class="ph v3"><span class="cap">Photo &middot; Sloth Watching Tour</span></div>
+ <div class="body">
+  <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="tag t-instant">Instant confirmation</span><span class="tag t-kids">Kid-tested</span></div>
+  <h3>Sloth Watching Tour</h3>
+  <div class="meta">2 h &middot; Scope provided &middot; Easy</div>
+  <p class="desc">Not inside the park, but ten minutes away and the best wildlife hour in La Fortuna.</p>
+  <div class="foot"><div class="price">$70<span>Adult &middot; child $55</span></div>
+   <span class="diff"><svg width="72" height="23" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15 L79,25 L1,25 Z" fill="#93A79A" opacity=".16"/><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15" fill="none" stroke="#93A79A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Easy</b></span></span></div>
+ </div></a>
+<a class="card" href="tour-arenal-volcano-hike.html">
+ <div class="ph v2"><span class="cap">Photo &middot; Combo &middot; Volcano + Waterfall + Bridges</span></div>
+ <div class="body">
+  <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="tag t-instant">Instant confirmation</span></div>
+  <h3>Combo &middot; Volcano + Waterfall + Bridges</h3>
+  <div class="meta">Full day &middot; Saves $50 &middot; Moderate</div>
+  <p class="desc">The park in the morning, the waterfall at midday and the bridges in the afternoon. Lunch and all entries included.</p>
+  <div class="foot"><div class="price">$164<span>Adult &middot; child $115</span></div>
+   <span class="diff"><svg width="72" height="23" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,22 L14,17 L27,19 L40,11 L53,13 L66,7 L79,9 L79,25 L1,25 Z" fill="#4FA96E" opacity=".16"/><path d="M1,22 L14,17 L27,19 L40,11 L53,13 L66,7 L79,9" fill="none" stroke="#4FA96E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Moderate</b></span></span></div>
+ </div></a>
+</div>
+</div></section>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 07</span><span class="name">From the Journal</span><span class="mod">Enlace al post que ya rankea &mdash; conserva su URL y su intenci&oacute;n</span></div></div>
+<section style="padding-top:0"><div class="wrap">
+<div class="head2"><div><div class="eyebrow">From the journal</div>
+<h2 style="margin-top:12px">We wrote the long <span class="dim">version in 2019.</span></h2></div>
+<p>It's still the most-read page on this site. It keeps its URL, its title and its readers &mdash; this page links to it, and it links back.</p></div>
+<a class="postrow" href="#" title="/tips-for-doing-a-successful-self-guided-hike-at-arenal-volcano-national-park/"><span class="num">01</span><span><span class="t">Tips for doing a successful self-guided hike at Arenal Volcano National Park</span><span class="d">The full write-up, sector by sector &middot; published 2019</span></span><span class="tagx">Arenal &rarr;</span></a>
+<p style="font-size:12.5px;margin-top:16px;color:var(--faint)">Build note: this page targets the planning question &mdash; what it costs, when to arrive, which sector. The post keeps the first-person account. Pointing both at the same phrase would split them.</p>
+</div></section>
+<div class="seclabel"><div class="wrap"><span class="num">SECTION 08</span><span class="name">Footer</span><span class="mod">Pie de p&aacute;gina &mdash; suscripci&oacute;n + info pr&aacute;ctica + men&uacute;</span></div></div>
+<footer class="site"><div class="wrap">
+ <div class="cols">
+  <div>
+   <div class="brand" style="margin-bottom:12px"><span class="logo"><small style="color:var(--green)">Explore</small>TikiZia</span></div>
+   <p style="font-size:14px;max-width:34ch">Costa Rican owned and run by Ligia and Rodrigo, from San Ram&oacute;n de Alajuela. A travel guide, not a travel agency.</p>
+   <a href="home-dark.html#packing" class="btn btn-primary" style="margin-top:18px;font-size:14px;padding:11px 20px">Get the free packing list</a>
+  </div>
+  <div><h4>Tours</h4><ul>
+   <li><a href="tours.html" title="/tours/">All tours</a></li>
+   <li><a href="tours.html" title="/tours/hiking-trekking/">Hiking &amp; Trekking</a></li>
+   <li><a href="tours.html" title="/tours/nature-wildlife/">Nature &amp; Wildlife</a></li>
+   <li><a href="tours.html" title="/tours/cultural/">Cultural Experiences</a></li>
+   <li><a href="tours.html" title="/tours/adventure/">Adventure</a></li>
+   <li><a href="tours.html" title="/tours/combos/">Combos</a></li>
+  </ul></div>
+  <div><h4>La Fortuna &amp; Arenal</h4><ul>
+   <li><a href="la-fortuna.html" title="/la-fortuna/">Things to do in La Fortuna</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/arenal-volcano/">Arenal Volcano</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/la-fortuna-waterfall/">La Fortuna Waterfall</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/hanging-bridges/">Hanging Bridges</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/rio-celeste/">R&iacute;o Celeste</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/cano-negro/">Ca&ntilde;o Negro</a></li>
+  </ul></div>
+  <div><h4>Plan your trip</h4><ul>
+   <li><a href="home-dark.html#chirripo" title="/guides/chirripo-hike-logistics-guide/">Chirrip&oacute; trek &amp; guide</a></li>
+   <li><a href="home-dark.html#guides" title="/guides/">Digital guides</a></li>
+   <li><a href="home-dark.html#packing" title="/costa-rica-packing-list/">Free packing list</a></li>
+   <li><a href="rent-a-car.html" title="/rent-a-car/">Rent a car</a></li>
+   <li><a href="journal.html" title="/blog/">Journal</a></li>
+   <li><a href="about.html" title="/about-me/">About us</a></li>
+   <li><a href="#" title="/contact-us/">Contact &amp; WhatsApp</a></li>
+  </ul></div>
+ </div>
+ <div class="fine">
+  <span>&copy; 2026 Explore TikiZia &middot; Tikizia Costa Rica Travel Tours S.A.</span>
+  <span><a href="#" title="/cancellation-policy/">Cancellation policy</a> &middot; <a href="#" title="/terms/">Terms</a> &middot; <a href="#" title="/privacy-policy/">Privacy</a> &middot; Made in San Ram&oacute;n de Alajuela</span>
+ </div>
+</div></footer>
+</body>
+</html>

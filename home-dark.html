@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore TikiZia — Home (dark) · sections mapped for build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0B1410; --bg2:#0E1A14; --surf:#13211B; --surf2:#182A22; --line:#22352C; --line2:#2E463A;
+ --text:#E9F1EB; --muted:#93A79A; --faint:#6B8175;
+ --ember:#F0801E; --ember-dim:#B85C10; --ember-soft:rgba(240,128,30,.12);
+ --green:#4FA96E; --green-soft:rgba(79,169,110,.13);
+ --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.narrow{max-width:840px;margin:0 auto;padding:0 30px}
+
+/* ---------- proto bar ---------- */
+.protobar{background:#071009;border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:9px 0}
+.protobar .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.protobar b{color:var(--ember);font-weight:500}
+
+/* ---------- SECTION LABEL (for Javier) ---------- */
+.seclabel{border-top:1px solid var(--line);background:linear-gradient(90deg, rgba(240,128,30,.07), transparent 60%);padding:9px 0}
+.seclabel .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.seclabel .num{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ember);font-weight:500;white-space:nowrap}
+.seclabel .name{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);font-weight:500}
+.seclabel .mod{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--faint)}
+.seclabel .mod::before{content:"módulo → ";color:var(--line2)}
+
+/* ---------- nav ---------- */
+.nav{background:rgba(11,20,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand .logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--text);letter-spacing:-.01em}
+.brand .logo small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--green);font-weight:400;text-transform:uppercase;margin-bottom:2px}
+.brand .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.nav ul{display:flex;gap:25px;list-style:none;font-size:14.5px}
+.nav ul a{color:var(--muted);padding:4px 0;border-bottom:1.5px solid transparent}
+.nav ul a:hover{color:var(--text);border-bottom-color:var(--ember)}
+.nav .cta{background:var(--ember);color:#0B1410;padding:11px 21px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.nav .cta:hover{background:#FF9436}
+@media(max-width:920px){.nav ul{display:none}}
+
+/* ---------- type ---------- */
+h1{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(38px,6.2vw,78px);line-height:.98;letter-spacing:-.035em;color:#fff}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ember);letter-spacing:-.02em}
+h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.06;letter-spacing:-.028em;color:#fff}
+h2 .dim{color:var(--faint)}
+h3{font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;line-height:1.25;color:var(--text);letter-spacing:-.01em}
+p{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.lead{font-size:17.5px;color:var(--muted);line-height:1.6}
+section{padding:76px 0}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.head2{grid-template-columns:1fr;gap:16px}}
+.head2 p{font-size:14.5px}
+
+/* ---------- photo ---------- */
+.ph{position:relative;overflow:hidden;background:
+ radial-gradient(120% 90% at 25% 8%, rgba(120,190,150,.28), transparent 58%),
+ linear-gradient(165deg,#1D4A33 0%,#12301F 45%,#0A1A12 100%);display:flex;align-items:flex-end}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%, rgba(4,10,7,.7)),repeating-linear-gradient(118deg, rgba(255,255,255,.035) 0 2px, transparent 2px 10px)}
+.ph .cap{position:relative;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(233,241,235,.6);padding:11px 13px}
+.ph.v2{background:radial-gradient(120% 90% at 78% 12%, rgba(150,210,175,.24), transparent 58%),linear-gradient(150deg,#265C3F 0%,#163B28 55%,#0A1A12 100%)}
+.ph.v3{background:radial-gradient(110% 80% at 32% 82%, rgba(110,180,140,.22), transparent 60%),linear-gradient(200deg,#194B34 0%,#22573C 50%,#08150E 100%)}
+.ph.v4{background:radial-gradient(120% 90% at 62% 18%, rgba(220,170,110,.26), transparent 55%),linear-gradient(140deg,#5A4220 0%,#2E3A22 55%,#0B1710 100%)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.16s;font-family:'Archivo',sans-serif}
+.btn-primary{background:var(--ember);color:#0B1410;font-weight:700}
+.btn-primary:hover{background:#FF9436}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--green);color:#fff}
+.btn-block{width:100%}
+
+/* ---------- practical strip ---------- */
+.strip{background:var(--surf);border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:11px 0}
+.strip .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;text-align:center}
+.strip span::before{content:"✓ ";color:var(--green)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:
+ radial-gradient(90% 70% at 70% 10%, rgba(120,190,150,.22), transparent 60%),
+ linear-gradient(170deg,#173D2A 0%,#0E2419 50%,#0B1410 100%)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%, rgba(11,20,16,.92)),repeating-linear-gradient(118deg, rgba(255,255,255,.03) 0 2px, transparent 2px 11px)}
+.hero .inner{position:relative;z-index:2;padding:104px 0 84px;text-align:center}
+.hero h1{margin:20px auto 22px;max-width:16ch}
+.hero .lead{max-width:56ch;margin:0 auto}
+.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.hero .creds{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hero .creds span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
+.photo-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);position:absolute;bottom:14px;left:30px;z-index:3}
+
+/* ---------- marketing message ---------- */
+.msg{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.msg p{font-family:'Fraunces',serif;font-size:clamp(22px,2.9vw,34px);line-height:1.3;color:var(--text);font-weight:400;text-align:center;max-width:26ch;margin:0 auto}
+.msg p b{font-weight:600;color:#fff}
+.msg .sig{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--green);text-align:center;margin-top:20px}
+
+/* ---------- local knowledge ---------- */
+.local{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.local > div{padding:24px;border-right:1px solid var(--line)}
+.local > div:last-child{border-right:0}
+@media(max-width:860px){.local > div{border-right:0;border-bottom:1px solid var(--line)}}
+.local .term{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:20px;color:var(--ember);line-height:1.15;display:block}
+.local .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:7px 0 11px;display:block}
+.local p{font-size:14px;line-height:1.52}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:28px}
+.cat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:17px 18px;transition:.16s;display:block}
+.cat:hover{border-color:var(--green);transform:translateY(-2px)}
+.cat .n{font-weight:600;font-size:16px;color:var(--text);display:block}
+.cat .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:6px;display:block}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .ph{height:158px}
+.card .body{padding:16px 17px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .meta{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--faint);text-transform:uppercase}
+.card .desc{font-size:13.5px;color:var(--muted);line-height:1.5}
+.card .foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.price{font-family:'Archivo',sans-serif;font-size:23px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.02em}
+.price span{font-family:var(--mono);font-size:10px;color:var(--faint);display:block;margin-top:5px;letter-spacing:.04em;font-weight:400}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:500;width:fit-content}
+.t-instant{background:var(--green-soft);color:var(--green)}
+.t-kids{background:var(--ember-soft);color:var(--ember)}
+.t-kids::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
+.card .body .tag{display:inline-flex}
+.card .body{gap:8px}
+.t-instant::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.diff{display:inline-flex;align-items:center;gap:8px}
+.diff .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.diff .lbl b{color:var(--text);font-weight:600}
+
+/* ---------- MAP ---------- */
+.mapwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+@media(max-width:940px){.mapwrap{grid-template-columns:1fr;gap:28px}}
+.mapbox{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.cr-map{width:100%;height:auto;display:block}
+.cr-land{fill:#16281F;stroke:#2E463A;stroke-width:1.4;stroke-linejoin:round}
+.pin{cursor:pointer}
+.pin .dot{fill:var(--faint);transition:.18s}
+.pin .ring{fill:none;stroke:var(--faint);stroke-width:1.2;opacity:.4;transition:.18s}
+.pin .lab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase;transition:.18s}
+.pin:hover .dot,.pin.active .dot{fill:var(--ember)}
+.pin:hover .ring,.pin.active .ring{stroke:var(--ember);opacity:.9}
+.pin:hover .lab,.pin.active .lab{fill:#fff}
+.pin.live .dot{fill:var(--ember)}
+.pin.live .ring{stroke:var(--ember);opacity:.85}
+.pin.live .lab{fill:#fff;font-weight:500}
+.pulse{fill:none;stroke:var(--ember);stroke-width:1.4;opacity:0;animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{0%{r:7;opacity:.7}100%{r:24;opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+.destlist{display:grid;gap:10px}
+.dest{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:.16s;cursor:pointer}
+.dest:hover,.dest.active{border-color:var(--ember)}
+.dest .n{font-weight:600;font-size:15.5px;color:var(--text);display:block}
+.dest .c{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:4px;display:block}
+.dest .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st-live{background:var(--ember-soft);color:var(--ember)}
+.st-soon{background:rgba(147,167,154,.1);color:var(--faint)}
+
+/* ---------- founders ---------- */
+.f-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+@media(max-width:880px){.f-grid{grid-template-columns:1fr;gap:30px}}
+.f-photo{position:relative}
+.f-photo .ph{height:450px;border-radius:16px}
+.f-note{position:absolute;right:-18px;bottom:-20px;background:var(--surf2);border:1px solid var(--line2);border-left:3px solid var(--ember);border-radius:12px;padding:15px 18px;max-width:236px;font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;line-height:1.42;color:var(--text)}
+@media(max-width:880px){.f-note{position:static;margin-top:14px;max-width:100%}}
+.f-body p{font-size:16px;margin-bottom:15px}
+.pinline{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.pinline::before{content:"◆";color:var(--ember);font-size:8px}
+.f-names{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.f-names div{font-size:13.5px;color:var(--muted);max-width:26ch}
+.f-names b{display:block;font-family:'Archivo',sans-serif;font-size:16px;color:#fff;font-weight:600;margin-bottom:3px}
+
+/* ---------- guides ---------- */
+.guide{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.guide .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+
+/* ---------- subscribe ---------- */
+.band{background:linear-gradient(135deg,#16382A 0%,#0F251B 60%,#0B1410 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+@media(max-width:880px){.band-grid{grid-template-columns:1fr;gap:26px}}
+.subform{background:var(--surf);border:1px solid var(--line2);border-radius:14px;padding:24px}
+.subform label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+.subform input{width:100%;padding:13px 15px;border:1px solid var(--line2);border-radius:9px;font-family:'Archivo',sans-serif;font-size:15px;background:var(--bg2);color:var(--text)}
+.subform input::placeholder{color:var(--faint)}
+.subform .fine{font-size:12px;color:var(--faint);margin-top:11px;text-align:center}
+
+/* ---------- reviews ---------- */
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--text)}
+.stars{color:var(--ember);letter-spacing:2px;font-size:13px}
+.attrib{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin-top:12px}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts > div{padding:20px 22px;border-right:1px solid var(--line)}
+.facts > div:last-child{border-right:0}
+@media(max-width:780px){.facts > div{border-right:0;border-bottom:1px solid var(--line)}}
+.facts .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.facts .v{font-weight:600;font-size:17px;color:#fff;line-height:1.25}
+.facts .v small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:5px}
+
+/* ---------- close ---------- */
+.close{text-align:center;background:linear-gradient(180deg,var(--bg) 0%,#0F2117 100%)}
+.close h2{max-width:15ch;margin:12px auto 16px}
+.close p{max-width:50ch;margin:0 auto 28px;font-size:16.5px}
+.close .sig{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--green);margin-top:30px}
+
+/* ---------- footer ---------- */
+footer.site{background:#071009;border-top:1px solid var(--line);padding:58px 0 26px}
+footer.site h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px;font-weight:500}
+footer.site ul{list-style:none;display:grid;gap:9px;font-size:14px}
+footer.site a{color:var(--muted)}
+footer.site a:hover{color:#fff}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+@media(max-width:840px){footer.site .cols{grid-template-columns:1fr 1fr;gap:26px}}
+footer.site .fine{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="protobar"><div class="wrap">
+  <span>Explore TikiZia · Home <b>dark</b> — hilo conductor híbrido · secciones rotuladas para desarrollo</span>
+  <span>Design mockup · not a live site</span>
+</div></div>
+
+<!-- ===================== 01 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 01</span><span class="name">Header / Nav</span>
+ <span class="mod">Área de primer impacto — Logo + Tagline | Menú</span>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a href="home-dark.html" class="brand">
+    <span class="logo"><small>Explore</small>TikiZia</span>
+    <span class="tag">Costa Rican owned &middot; San Ram&oacute;n</span>
+  </a>
+  <ul>
+    <li><a href="tours.html" title="/tours/">Tours</a></li>
+    <li><a href="la-fortuna.html" title="/la-fortuna/">Destinations</a></li>
+    <li><a href="home-dark.html#chirripo" title="/guides/chirripo-hike-logistics-guide/">Chirrip&oacute;</a></li>
+    <li><a href="home-dark.html#guides" title="/guides/">Guides</a></li>
+    <li><a href="rent-a-car.html" title="/rent-a-car/">Rent a car</a></li>
+    <li><a href="journal.html" title="/blog/">Journal</a></li>
+    <li><a href="about.html" title="/about-me/">About</a></li>
+  </ul>
+  <a href="tours.html" class="cta">Browse tours</a>
+</div></header>
+
+<!-- ===================== 02 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 02</span><span class="name">Trust Strip</span>
+ <span class="mod">Información práctica importante (variante ecommerce)</span>
+</div></div>
+<div class="strip"><div class="wrap">
+  <span>Hotel pick-up included</span><span>Instant confirmation</span><span>Free cancellation up to 24 h</span><span>Local guides only</span>
+</div></div>
+
+<!-- ===================== 03 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 03</span><span class="name">Hero</span>
+ <span class="mod">Titular + Subtítulo + Botón — Objetivo crucial 1 (reservar tour)</span>
+</div></div>
+<section class="hero">
+ <div class="bg"></div>
+ <div class="inner"><div class="wrap">
+  <div class="eyebrow">Ligia &amp; Rodrigo · San Ramón de Alajuela</div>
+  <h1>The country you're visiting <em>is the one we're from.</em></h1>
+  <p class="lead">Most of what you'll read about Costa Rica was written by someone who visited it. We're two ticos who never left. We don't run these tours — we choose them, from operators we know by name, after doing them ourselves. Usually with our kids along.</p>
+  <div class="cta-row">
+   <a href="tours.html" class="btn btn-primary">See our tours in La Fortuna →</a>
+   <a href="#packing" class="btn btn-ghost">Free packing list</a>
+  </div>
+  <div class="creds">
+   <span>ICT-certified guide</span><span>15+ years guiding</span><span>5.0 on Google</span><span>Costa Rican owned</span>
+  </div>
+ </div></div>
+ <span class="photo-note">Photo · Arenal Volcano at first light</span>
+</section>
+
+<!-- ===================== 04 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 04</span><span class="name">Marketing Message</span>
+ <span class="mod">Mensaje de marketing (fórmula: ayudamos a X a hacer Y gracias a Z)</span>
+</div></div>
+<section class="msg" style="padding:62px 0">
+ <div class="narrow">
+  <p>We help travellers see the Costa Rica that takes years to learn — <b>because we never had to look it up.</b></p>
+  <p class="sig">— Ligia &amp; Rodrigo</p>
+ </div>
+</section>
+
+<!-- ===================== 05 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 05</span><span class="name">Local Knowledge</span>
+ <span class="mod">Hilo conductor — argumento de venta (la prueba de «somos locales»)</span>
+</div></div>
+<section>
+ <div class="wrap">
+  <div class="head2">
+   <div>
+    <div class="eyebrow">Four things a guidebook won't tell you</div>
+    <h2 style="margin-top:12px">Local knowledge isn't a slogan. <span class="dim">It's this.</span></h2>
+   </div>
+   <p>Small, unglamorous, specific — the kind of thing you only pick up by living somewhere. It's why our days run the way they do.</p>
+  </div>
+  <div class="local">
+   <div><span class="term">Veranillo</span><span class="en">The little summer</span>
+    <p>A dry spell that lands mid-rainy-season, usually around July. Nobody warns visitors about it. We plan around it every year.</p></div>
+   <div><span class="term">El Silencio, not the summit</span><span class="en">Where you actually stand</span>
+    <p>You can't climb Arenal — prohibited since 1968, and the crater is still active. The closest legal viewpoint sits inside a private reserve. That's where we take you.</p></div>
+   <div><span class="term">7:30, always</span><span class="en">Why we leave early</span>
+    <p>Río Celeste turns muddy after heavy afternoon rain and the volcano clouds over by mid-morning. The start time isn't arbitrary — it is the tour.</p></div>
+   <div><span class="term">Casado, not buffet</span><span class="en">Where we stop for lunch</span>
+    <p>We eat where the drivers eat. Costs us the same, and it's the meal you'll actually remember.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 06 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 06</span><span class="name">Tour Categories + Featured Tours</span>
+ <span class="mod">Categorías principales (botones) — Objetivo crucial 1</span>
+</div></div>
+<section style="padding-top:20px">
+ <div class="wrap">
+  <div class="head2">
+   <div>
+    <div class="eyebrow">La Fortuna &amp; Arenal · 32 tours</div>
+    <h2 style="margin-top:12px">We don't run them. <span class="dim">We choose them.</span></h2>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+    <p><b style="color:var(--text);font-weight:600">We don't operate these tours — we curate them.</b> Every operator here is one we know personally and have gone out with. Most of them we've also done with our two kids, which is how we know which ones actually work for families.</p>
+    <a href="tours.html" class="btn btn-ghost">All 32 tours →</a>
+   </div>
+  </div>
+
+  <div class="cats">
+   <a href="tours.html" class="cat"><span class="n">Hiking &amp; Trekking</span><span class="c">8 tours · Easy → Challenging</span></a>
+   <a href="tours.html" class="cat"><span class="n">Nature &amp; Wildlife</span><span class="c">12 tours · Mostly easy</span></a>
+   <a href="tours.html" class="cat"><span class="n">Cultural</span><span class="c">5 tours · Family friendly</span></a>
+   <a href="tours.html" class="cat"><span class="n">Adventure</span><span class="c">6 tours · Easy → Moderate</span></a>
+   <a href="tours.html" class="cat"><span class="n">Combos</span><span class="c">Three sights, one day</span></a>
+  </div>
+
+  <div class="grid g3">
+   <a class="card" href="tour-arenal-volcano-hike.html">
+    <div class="ph"><span class="cap">Photo · 1968 lava trail</span></div>
+    <div class="body">
+     <span class="tag t-instant">Instant confirmation</span>
+     <h3>Arenal Volcano Hike</h3>
+     <div class="meta">Hiking &amp; trekking · 4 h</div>
+     <p class="desc">The 1968 lava trail through El Silencio to the closest viewpoint anyone is allowed to reach. We picked the operator who times it against the clouds, not the clock.</p>
+     <div class="foot"><div class="price">$66<span>Adult · child $45</span></div>
+      <span class="diff"><svg width="76" height="24" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,22 L14,17 L27,19 L40,11 L53,13 L66,7 L79,9 L79,25 L1,25 Z" fill="#4FA96E" opacity=".16"/><path d="M1,22 L14,17 L27,19 L40,11 L53,13 L66,7 L79,9" fill="none" stroke="#4FA96E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Moderate</b></span></span>
+     </div>
+    </div>
+   </a>
+   <a class="card" href="tour-arenal-volcano-hike.html">
+    <div class="ph v3"><span class="cap">Photo · Sloth in the canopy</span></div>
+    <div class="body">
+     <span class="tag t-instant">Instant confirmation</span><span class="tag t-kids">Kid-tested</span>
+     <h3>Sloth Watching Tour</h3>
+     <div class="meta">Nature &amp; wildlife · 2 h</div>
+     <p class="desc">Two kilometres with a guide who knows exactly which trees they sleep in. Telescope included — you won't spot them alone. Our own kids managed the whole trail.</p>
+     <div class="foot"><div class="price">$70<span>Adult · child $55</span></div>
+      <span class="diff"><svg width="76" height="24" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15 L79,25 L1,25 Z" fill="#93A79A" opacity=".16"/><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15" fill="none" stroke="#93A79A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Easy</b></span></span>
+     </div>
+    </div>
+   </a>
+   <a class="card" href="tour-arenal-volcano-hike.html">
+    <div class="ph v4"><span class="cap">Photo · Coffee and cacao farm</span></div>
+    <div class="body">
+     <span class="tag t-instant">Instant confirmation</span><span class="tag t-kids">Kid-tested</span>
+     <h3>Coffee &amp; Chocolate Tour</h3>
+     <div class="meta">Cultural · 2 h</div>
+     <p class="desc">Seed to cup and bean to bar with a family that has farmed this hillside for three generations. You'll meet them, not a presenter.</p>
+     <div class="foot"><div class="price">$50<span>Adult · child $39</span></div>
+      <span class="diff"><svg width="76" height="24" viewBox="0 0 80 26" aria-hidden="true"><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15 L79,25 L1,25 Z" fill="#93A79A" opacity=".16"/><path d="M1,21 L14,18 L27,19 L40,15 L53,17 L66,14 L79,15" fill="none" stroke="#93A79A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl"><b>Easy</b></span></span>
+     </div>
+    </div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 07 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 07</span><span class="name">Destination Map (interactive)</span>
+ <span class="mod">Categorías principales — navegación a hubs de destino</span>
+</div></div>
+<section id="map">
+ <div class="wrap">
+  <div class="head2">
+   <div>
+    <div class="eyebrow">Where we operate</div>
+    <h2 style="margin-top:12px">One place at a time. <span class="dim">Properly.</span></h2>
+   </div>
+   <p>We only publish a destination once we know every operator in it personally. La Fortuna is live with 32 tours. The rest are on the way — in this order.</p>
+  </div>
+
+  <div class="mapwrap">
+   <div class="mapbox">
+    <svg class="cr-map" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Costa Rica with destinations">
+     <path class="cr-land" d="M78,86 L150,58 L212,70 L268,64 L332,94 L394,102 L454,130 L510,138 L548,174 L542,214 L500,238 L472,274 L432,300 L398,318 L374,348 L340,352 L328,326 L352,300 L318,286 L286,268 L250,254 L258,292 L236,314 L200,300 L176,268 L168,232 L192,214 L156,196 L120,168 L92,138 Z"/>
+
+     <!-- La Fortuna · LIVE -->
+     <g class="pin live" data-d="la-fortuna" role="link" tabindex="0">
+      <circle class="pulse" cx="286" cy="150" r="7"/>
+      <circle class="ring" cx="286" cy="150" r="11"/>
+      <circle class="dot" cx="286" cy="150" r="5.5"/>
+      <text class="lab" x="286" y="132" text-anchor="middle">La Fortuna</text>
+     </g>
+     <!-- Monteverde -->
+     <g class="pin" data-d="monteverde" tabindex="0">
+      <circle class="ring" cx="242" cy="192" r="9"/><circle class="dot" cx="242" cy="192" r="4"/>
+      <text class="lab" x="242" y="176" text-anchor="middle">Monteverde</text>
+     </g>
+     <!-- San José -->
+     <g class="pin" data-d="san-jose" tabindex="0">
+      <circle class="ring" cx="340" cy="200" r="9"/><circle class="dot" cx="340" cy="200" r="4"/>
+      <text class="lab" x="340" y="184" text-anchor="middle">San José</text>
+     </g>
+     <!-- Chirripó -->
+     <g class="pin" data-d="chirripo" tabindex="0">
+      <circle class="ring" cx="398" cy="236" r="9"/><circle class="dot" cx="398" cy="236" r="4"/>
+      <text class="lab" x="404" y="222" text-anchor="middle">Chirripó</text>
+     </g>
+     <!-- Manuel Antonio -->
+     <g class="pin" data-d="manuel-antonio" tabindex="0">
+      <circle class="ring" cx="306" cy="246" r="9"/><circle class="dot" cx="306" cy="246" r="4"/>
+      <text class="lab" x="292" y="264" text-anchor="middle">Manuel Antonio</text>
+     </g>
+     <!-- Corcovado -->
+     <g class="pin" data-d="corcovado" tabindex="0">
+      <circle class="ring" cx="392" cy="308" r="9"/><circle class="dot" cx="392" cy="308" r="4"/>
+      <text class="lab" x="400" y="296" text-anchor="middle">Corcovado</text>
+     </g>
+    </svg>
+   </div>
+
+   <div class="destlist">
+    <a class="dest" href="la-fortuna.html" data-d="la-fortuna">
+     <span><span class="n">La Fortuna &amp; Arenal</span><span class="c">32 tours · volcano, waterfalls, wildlife</span></span>
+     <span class="st st-live">Live now</span></a>
+    <div class="dest" data-d="monteverde">
+     <span><span class="n">Monteverde</span><span class="c">Cloud forest · already linked by our trek</span></span>
+     <span class="st st-soon">Phase 2</span></div>
+    <div class="dest" data-d="chirripo">
+     <span><span class="n">Chirripó</span><span class="c">3,820 m · we handle the SINAC permit</span></span>
+     <span class="st st-soon">Phase 2</span></div>
+    <div class="dest" data-d="manuel-antonio">
+     <span><span class="n">Manuel Antonio</span><span class="c">Rainforest meets the Pacific</span></span>
+     <span class="st st-soon">Phase 2</span></div>
+    <div class="dest" data-d="corcovado">
+     <span><span class="n">Corcovado / Osa</span><span class="c">The wildest place we know</span></span>
+     <span class="st st-soon">Phase 3</span></div>
+    <div class="dest" data-d="san-jose">
+     <span><span class="n">San José</span><span class="c">Where most trips begin</span></span>
+     <span class="st st-soon">Phase 3</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 08 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 08</span><span class="name">Founders / About Us</span>
+ <span class="mod">Fotografía + «Quién soy / Equipo» + argumento de venta</span>
+</div></div>
+<section id="us" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <div class="f-grid">
+   <div class="f-photo">
+    <div class="ph v3"><span class="cap">Photo · Ligia and Rodrigo, San Ramón de Alajuela</span></div>
+    <div class="f-note">"We're not showing you our favourite country. We're showing you ours."</div>
+   </div>
+   <div class="f-body">
+    <div class="eyebrow">Who you're actually booking with</div>
+    <h2 style="margin:12px 0 18px">Two ticos who never <span class="dim">needed a guidebook.</span></h2>
+    <span class="pinline">San Ramón de Alajuela · 9°54′N</span>
+    <p>Explore TikiZia started as a notebook. We were two Costa Ricans driving to waterfalls on weekends and writing down what we found — which bus to take, which trail was worth the mud, which family cooked the best casado on the road home.</p>
+    <p>People started reading. Then they started asking whether we'd just take them. So we did.</p>
+    <p>We know things a visitor can't: which road washes out in October, which month the quetzals show up in Juan Castro Blanco, which operators answer the phone when something goes wrong. We're not a tour company — we're the people who decide which tour companies are good enough, and we test them the hard way: with our own two children along.</p>
+    <p>None of that fits in a listing on a booking platform. <b style="color:#fff;font-weight:600">On the other end of this website there are two people you can actually talk to.</b></p>
+    <div class="f-names">
+     <div><b>Ligia</b>Writing and planning — every word on this site</div>
+     <div><b>Rodrigo</b>ICT-certified guide — on the trail, and the one who vets every operator</div>
+    </div>
+    <div style="margin-top:26px"><a href="tours.html" class="btn btn-primary">Browse the tours we run →</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<!-- ===================== 09 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 09</span><span class="name">Signature Service — Chirrip&oacute;</span>
+ <span class="mod">Oferta principal · dos v&iacute;as: servicio gestionado o gu&iacute;a digital</span>
+</div></div>
+<section id="chirripo" style="background:linear-gradient(135deg,#12301F 0%,#0D1F16 60%,#0B1410 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <div class="head2">
+   <div>
+    <div class="eyebrow">What travellers write to us about most</div>
+    <h2 style="margin-top:12px">Cerro Chirrip&oacute;, <span class="dim">3,820 m.</span></h2>
+   </div>
+   <p><b style="color:var(--text);font-weight:600">This isn't a day tour, and we don't sell it like one.</b> It's a multi-day climb that takes up to six months to plan, because SINAC releases park spots in quarterly blocks and they disappear in days. Most people find out too late.</p>
+  </div>
+
+  <div class="grid g2">
+   <div class="guide" style="border-color:var(--line2)">
+    <span class="tag t-instant" style="margin-bottom:12px">We handle it</span>
+    <h3 style="font-size:21px">Let us organise the whole thing</h3>
+    <p class="desc" style="margin-top:10px;font-size:14.5px;color:var(--muted)">We track the SINAC releases and register you the moment your dates open. Transport, park entry, lodging at base camp and a guide for the full climb — Rodrigo himself when he's free, or one of the local guides in San Gerardo we've worked with for years.</p>
+    <ul style="list-style:none;display:grid;gap:9px;margin-top:16px">
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> Permit tracked and registered for you</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> Transport from San Jos&eacute; or the airport</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> Certified guide for the full ascent</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> Base camp lodging and meals arranged</li>
+    </ul>
+    <div class="foot"><div style="font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em">BY REQUEST &middot; PLAN 3&ndash;6 MONTHS AHEAD</div><span class="btn btn-primary" style="padding:11px 20px;font-size:14px">Write to us about dates</span></div>
+   </div>
+
+   <div class="guide">
+    <span class="tag" style="background:rgba(147,167,154,.12);color:var(--muted);margin-bottom:12px">Do it yourself</span>
+    <h3 style="font-size:21px">Or buy the guide and do it alone</h3>
+    <p class="desc" style="margin-top:10px;font-size:14.5px;color:var(--muted)">Everything we'd tell you on that call, written down: how the SINAC booking actually works, the day-before registration, paying the consorcio for lodging and meals, how to reach San Gerardo de Rivas or San Jer&oacute;nimo, and what's worth doing nearby while you acclimatise.</p>
+    <ul style="list-style:none;display:grid;gap:9px;margin-top:16px">
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--ember)">›</span> Booking Chirrip&oacute; step by step</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--ember)">›</span> SINAC registration the day before</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--ember)">›</span> Consorcio: lodging and meals, paid direct</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--ember)">›</span> Getting to San Gerardo de Rivas &amp; San Jer&oacute;nimo</li>
+    </ul>
+    <div class="foot"><div class="price">$10<span>Instant download</span></div><span class="btn btn-ghost" style="padding:11px 20px;font-size:14px">Get the guide</span></div>
+   </div>
+  </div>
+  <p style="font-size:13.5px;margin-top:20px;max-width:70ch">Either way you get the same information. The difference is who does the paperwork. If you're still deciding, start with our free write-up on <a href="/how-to-make-reservations-for-el-cerro-chirripo-costa-rica/" style="color:var(--ember);border-bottom:1px solid var(--line2)">how the Chirrip&oacute; reservation actually works</a>.</p>
+ </div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 10</span><span class="name">Digital Guides</span>
+ <span class="mod">Categorías secundarias — Objetivo crucial 3 (info products)</span>
+</div></div>
+<section id="guides">
+ <div class="wrap">
+  <div class="head2">
+   <div>
+    <div class="eyebrow">Going without us?</div>
+    <h2 style="margin-top:12px">Then take what we know <span class="dim">with you.</span></h2>
+   </div>
+   <p>Plenty of travellers want to do this on their own, and they should. These put fifteen years of local knowledge in your pocket for the price of two coffees.</p>
+  </div>
+  <div class="grid g2">
+   <div class="guide">
+    <h3 style="font-size:20px">La Fortuna Self-Guided Guide</h3>
+    <p class="desc" style="margin-top:10px;font-size:14.5px;color:var(--muted)">Bus times that are actually current, entrance fees in colones and dollars, and the day-by-day order that wastes the least time on the road.</p>
+    <div class="foot"><div class="price">$10<span>Instant download</span></div><span class="btn btn-ghost" style="padding:10px 18px;font-size:14px">Get the guide</span></div>
+   </div>
+   <div class="guide">
+    <h3 style="font-size:20px">Chirripó Hike &amp; Logistics Guide</h3>
+    <p class="desc" style="margin-top:10px;font-size:14.5px;color:var(--muted)">Booking, SINAC registration, the consorcio, how to reach San Gerardo de Rivas, and what 3,820 metres actually feels like on day two. <a href="#chirripo" style="color:var(--ember);border-bottom:1px solid var(--line2)">See both options →</a></p>
+    <div class="foot"><div class="price">$10<span>Instant download</span></div><span class="btn btn-ghost" style="padding:10px 18px;font-size:14px">Get the guide</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<!-- ===================== 11 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 11</span><span class="name">Rent a Car (teaser &rarr; landing)</span>
+ <span class="mod">Categor&iacute;as secundarias &middot; enlaza a /rent-a-car/</span>
+</div></div>
+<section id="rentacar" style="padding-top:20px">
+ <div class="wrap">
+  <div style="background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center">
+   <div>
+    <div class="eyebrow">Getting around</div>
+    <h2 style="font-size:30px;margin:12px 0 14px">One rental company. <span class="dim">The one we use.</span></h2>
+    <p style="font-size:15.5px;max-width:56ch">We didn't list ten providers to earn a commission on whichever you pick. We chose one Costa Rican company we actually rent from, and we explain the part nobody warns you about &mdash; the mandatory insurance that makes the online price meaningless.</p>
+    <ul style="list-style:none;display:grid;gap:8px;margin-top:18px">
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">&#10003;</span> Pick-up at San Jos&eacute; (SJO) or Liberia (LIR)</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">&#10003;</span> The mandatory insurance, explained before you book</li>
+     <li style="font-size:14px;color:var(--muted);padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">&#10003;</span> Whether you actually need a 4x4 for your route</li>
+    </ul>
+    <a href="#" title="/rent-a-car/" class="btn btn-primary" style="margin-top:22px">Check rates and dates &rarr;</a>
+   </div>
+   <div class="ph v4" style="height:250px;border-radius:14px"><span class="cap">Photo &middot; 4x4 on the road to Bajos del Toro</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 12</span><span class="name">Journal (latest posts)</span>
+ <span class="mod">Contenido editorial existente &middot; enlaza a /blog/ y a los 69 posts en ra&iacute;z</span>
+</div></div>
+<section id="journal">
+ <div class="wrap">
+  <div class="head2">
+   <div><div class="eyebrow">Since 2016, and still going</div>
+   <h2 style="margin-top:12px">The notebook <span class="dim">we never closed.</span></h2></div>
+   <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+    <p>Close to seventy pieces written after the trip, not before it. Free, and it stays free.</p>
+    <a href="#" title="/blog/" class="btn btn-ghost">Read the journal &rarr;</a>
+   </div>
+  </div>
+  <div class="grid g3">
+   <a class="card" href="#" title="/tips-for-doing-a-successful-self-guided-hike-at-arenal-volcano-national-park/">
+    <div class="ph"><span class="cap">Photo &middot; Arenal trail</span></div>
+    <div class="body">
+     <div class="meta">La Fortuna &middot; Self-guided</div>
+     <h3>Tips for a successful self-guided hike at Arenal Volcano</h3>
+     <p class="desc">Everything you need if you'd rather go without a guide &mdash; and the two things people always get wrong.</p>
+    </div>
+   </a>
+   <a class="card" href="#" title="/how-to-make-reservations-for-el-cerro-chirripo-costa-rica/">
+    <div class="ph v3"><span class="cap">Photo &middot; Chirrip&oacute; base camp</span></div>
+    <div class="body">
+     <div class="meta">Chirrip&oacute; &middot; Logistics</div>
+     <h3>How to make reservations for Cerro Chirrip&oacute;</h3>
+     <p class="desc">The SINAC system explained step by step, by someone who has fought it in Spanish more than once.</p>
+    </div>
+   </a>
+   <a class="card" href="#" title="/rio-celeste-a-waterfall-and-its-turquoise-waters/">
+    <div class="ph v2"><span class="cap">Photo &middot; R&iacute;o Celeste</span></div>
+    <div class="body">
+     <div class="meta">Tenorio &middot; Nature</div>
+     <h3>R&iacute;o Celeste: a waterfall and its turquoise waters</h3>
+     <p class="desc">What actually causes the colour, and why it only appears at one exact point on the river.</p>
+    </div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 13</span><span class="name">Email Capture / Lead Magnet</span>
+ <span class="mod">Botón de suscripción — Objetivo crucial 2 (AWeber)</span>
+</div></div>
+<section class="band">
+ <div class="wrap">
+  <div class="band-grid">
+   <div>
+    <div class="eyebrow">Free · no purchase</div>
+    <h2 style="margin:12px 0 15px">The Costa Rica <span class="dim">Packing List</span></h2>
+    <p style="font-size:16.5px;max-width:50ch">What a Costa Rican would tell you to bring for a rainforest, a 3,800-metre summit and a boat in the same week. Fifteen years of watching visitors pack wrong, in one email.</p>
+   </div>
+   <div class="subform">
+    <label for="em">Email address</label>
+    <input id="em" type="email" placeholder="you@example.com">
+    <button class="btn btn-primary btn-block" style="margin-top:11px">Send me the packing list</button>
+    <p class="fine">Delivered instantly. Unsubscribe any time.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 14 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 14</span><span class="name">Reviews</span>
+ <span class="mod">Testimonios de clientes (prueba social)</span>
+</div></div>
+<section>
+ <div class="wrap">
+  <div class="head2">
+   <div><div class="eyebrow">Verified on Google</div>
+   <h2 style="margin-top:12px">What people say <span class="dim">afterwards.</span></h2></div>
+   <p>Real reviews from our Google profile. We'd rather show you the ones that say what we actually do than invent twenty that don't.</p>
+  </div>
+  <div class="grid g2">
+   <div class="guide" style="padding:28px">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="quote" style="margin-top:13px">"It felt like having a local expert taking care of us at all times."</p>
+    <p style="font-size:13.5px;margin-top:12px">On a family trip planned from the US &mdash; itinerary, hotels and tours arranged around how they actually wanted to travel.</p>
+    <div class="attrib">Borja G. &middot; Google Local Guide &middot; 2026</div>
+   </div>
+   <div class="guide" style="padding:28px">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="quote" style="margin-top:13px">"Rodrigo organised everything."</p>
+    <p style="font-size:13.5px;margin-top:12px">A January Chirrip&oacute; spot booked five months ahead &mdash; then airport pick-up, the drive to San Gerardo de Rivas, and the summit at sunrise with her sixteen-year-old.</p>
+    <div class="attrib">Cheryl I. &middot; Google &middot; 2026</div>
+   </div>
+   <div class="guide" style="padding:28px">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="quote" style="margin-top:13px">"Rodrigo and his wife Ligia make a great team."</p>
+    <p style="font-size:13.5px;margin-top:12px">A group heading up Chirrip&oacute; &mdash; planning by WhatsApp and Google Meet, private transport, and a hard hike that still felt safe.</p>
+    <div class="attrib">Tiffany &middot; Google &middot; February 2025</div>
+   </div>
+   <div class="guide" style="padding:28px">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="quote" style="margin-top:13px">"Without them we would not have made this truly magical experience."</p>
+    <p style="font-size:13.5px;margin-top:12px">Planned from the other side of the world. The bureaucracy around the Chirrip&oacute; hike was the part she couldn't have solved alone.</p>
+    <div class="attrib">Eleonora M. &middot; Google &middot; 2024</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 15 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 15</span><span class="name">Practical Info</span>
+ <span class="mod">Información práctica importante (pago, plazos, cancelación)</span>
+</div></div>
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="facts">
+   <div><div class="k">Booking</div><div class="v">One step<small>No cart, no account. You pay and the seat is yours.</small></div></div>
+   <div><div class="k">Payment</div><div class="v">Card, in USD<small>Processed by BAC Credomatic, Costa Rica.</small></div></div>
+   <div><div class="k">Cancellation</div><div class="v">Free to 24 h<small>Full refund if we cancel for safety.</small></div></div>
+   <div><div class="k">Questions</div><div class="v">WhatsApp us<small>English or Spanish, from San Ramón.</small></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 16 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 16</span><span class="name">Closing CTA</span>
+ <span class="mod">Cierre del texto — broche + botón final (Objetivo crucial 1)</span>
+</div></div>
+<section class="close">
+ <div class="narrow">
+  <div class="eyebrow">Pura vida — the way it's actually used</div>
+  <h2>Let someone from here show you.</h2>
+  <p>Pick a day. We'll tell you honestly whether it's the right one for you — in the season you're coming, at the hour that works — before you pay.</p>
+  <a href="tours.html" class="btn btn-primary">Browse all 32 tours →</a>
+  <p class="sig">— Ligia &amp; Rodrigo, San Ramón de Alajuela</p>
+ </div>
+</section>
+
+<!-- ===================== 17 ===================== -->
+<div class="seclabel"><div class="wrap">
+ <span class="num">SECTION 17</span><span class="name">Footer</span>
+ <span class="mod">Pie de página — suscripción + info práctica + menú superior</span>
+</div></div>
+<footer class="site"><div class="wrap">
+ <div class="cols">
+  <div>
+   <div class="brand" style="margin-bottom:12px"><span class="logo"><small style="color:var(--green)">Explore</small>TikiZia</span></div>
+   <p style="font-size:14px;max-width:34ch">Costa Rican owned and run by Ligia and Rodrigo, from San Ram&oacute;n de Alajuela. A travel guide, not a travel agency.</p>
+   <a href="home-dark.html#packing" class="btn btn-primary" style="margin-top:18px;font-size:14px;padding:11px 20px">Get the free packing list</a>
+  </div>
+  <div><h4>Tours</h4><ul>
+   <li><a href="tours.html" title="/tours/">All tours</a></li>
+   <li><a href="tours.html" title="/tours/hiking-trekking/">Hiking &amp; Trekking</a></li>
+   <li><a href="tours.html" title="/tours/nature-wildlife/">Nature &amp; Wildlife</a></li>
+   <li><a href="tours.html" title="/tours/cultural/">Cultural Experiences</a></li>
+   <li><a href="tours.html" title="/tours/adventure/">Adventure</a></li>
+   <li><a href="tours.html" title="/tours/combos/">Combos</a></li>
+  </ul></div>
+  <div><h4>La Fortuna &amp; Arenal</h4><ul>
+   <li><a href="la-fortuna.html" title="/la-fortuna/">Things to do in La Fortuna</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/arenal-volcano/">Arenal Volcano</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/la-fortuna-waterfall/">La Fortuna Waterfall</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/hanging-bridges/">Hanging Bridges</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/rio-celeste/">R&iacute;o Celeste</a></li>
+   <li><a href="attraction-arenal-volcano.html" title="/la-fortuna/cano-negro/">Ca&ntilde;o Negro</a></li>
+  </ul></div>
+  <div><h4>Plan your trip</h4><ul>
+   <li><a href="home-dark.html#chirripo" title="/guides/chirripo-hike-logistics-guide/">Chirrip&oacute; trek &amp; guide</a></li>
+   <li><a href="home-dark.html#guides" title="/guides/">Digital guides</a></li>
+   <li><a href="home-dark.html#packing" title="/costa-rica-packing-list/">Free packing list</a></li>
+   <li><a href="rent-a-car.html" title="/rent-a-car/">Rent a car</a></li>
+   <li><a href="journal.html" title="/blog/">Journal</a></li>
+   <li><a href="about.html" title="/about-me/">About us</a></li>
+   <li><a href="#" title="/contact-us/">Contact &amp; WhatsApp</a></li>
+  </ul></div>
+ </div>
+ <div class="fine">
+  <span>&copy; 2026 Explore TikiZia &middot; Tikizia Costa Rica Travel Tours S.A.</span>
+  <span><a href="#" title="/cancellation-policy/">Cancellation policy</a> &middot; <a href="#" title="/terms/">Terms</a> &middot; <a href="#" title="/privacy-policy/">Privacy</a> &middot; Made in San Ram&oacute;n de Alajuela</span>
+ </div>
+</div></footer>
+
+
+<script>
+(function(){
+  var pins = document.querySelectorAll('.pin');
+  var rows = document.querySelectorAll('.dest');
+  function setActive(d, on){
+    pins.forEach(function(p){ if(p.dataset.d===d) p.classList.toggle('active', on); });
+    rows.forEach(function(r){ if(r.dataset.d===d) r.classList.toggle('active', on); });
+  }
+  function go(d){
+    if(d==='la-fortuna'){ window.location.href='la-fortuna.html'; }
+  }
+  pins.forEach(function(p){
+    p.addEventListener('mouseenter', function(){ setActive(p.dataset.d, true); });
+    p.addEventListener('mouseleave', function(){ setActive(p.dataset.d, false); });
+    p.addEventListener('click', function(){ go(p.dataset.d); });
+    p.addEventListener('keydown', function(e){ if(e.key==='Enter') go(p.dataset.d); });
+  });
+  rows.forEach(function(r){
+    r.addEventListener('mouseenter', function(){ setActive(r.dataset.d, true); });
+    r.addEventListener('mouseleave', function(){ setActive(r.dataset.d, false); });
+  });
+})();
+</script>
+</body>
+</html>
