@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add-on de transporte por zona — carrito y diagramas | Explore Tikizia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0B1410;--bg2:#0E1A14;--surf:#13211B;--surf2:#182A22;--line:#22352C;--line2:#2E463A;
+--text:#E9F1EB;--muted:#93A79A;--faint:#6B8175;--ember:#F0801E;--green:#4FA96E;--red:#E0574B;--amber:#D9A441;
+--mono:'IBM Plex Mono',monospace}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',system-ui,sans-serif;line-height:1.6;padding:46px 30px 90px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto}
+header{border-bottom:1px solid var(--line);padding-bottom:28px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+h1{font-weight:700;font-size:clamp(29px,4.3vw,44px);line-height:1.03;letter-spacing:-.03em;color:#fff}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ember)}
+.sub{color:var(--muted);margin-top:13px;max-width:72ch;font-size:15.5px}
+section{margin-top:58px}
+h2{font-weight:700;font-size:25px;letter-spacing:-.025em;color:#fff}
+h2 .dim{color:var(--faint)}
+.lead{color:var(--muted);font-size:15px;max-width:78ch;margin-top:8px;margin-bottom:22px}
+h3{font-weight:600;font-size:16px;color:var(--green);margin:30px 0 10px;font-family:var(--mono);
+   font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- carrito ---------- */
+.cartgrid{display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start}
+@media(max-width:940px){.cartgrid{grid-template-columns:1fr}}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel .ph{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surf2)}
+.panel .ph .t{font-weight:700;font-size:16px;color:#fff;letter-spacing:-.01em}
+.panel .ph .s{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em;margin-top:4px}
+.panel .pb{padding:20px}
+
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.select{width:100%;padding:13px 15px;border:1px solid var(--ember);border-radius:10px;background:var(--bg2);
+ color:var(--text);font-family:'Archivo',sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.select .zn{font-family:var(--mono);font-size:10.5px;color:var(--ember);border:1px solid rgba(240,128,30,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hint{font-size:12.5px;color:var(--faint);margin-top:9px;line-height:1.5}
+
+.line{padding:18px 0;border-bottom:1px solid var(--line)}
+.line:last-of-type{border-bottom:0}
+.line .r1{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.line .nm{font-weight:600;font-size:15.5px;color:#fff}
+.line .amt{font-family:var(--mono);font-size:14px;color:var(--text);white-space:nowrap}
+.line .sub2{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:4px;letter-spacing:.03em}
+.addon{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-top:11px;padding:9px 12px;
+ background:rgba(240,128,30,.07);border:1px solid rgba(240,128,30,.2);border-radius:8px}
+.addon .l{font-size:13.5px;color:var(--ember)}
+.addon .l small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:3px;letter-spacing:.03em}
+.addon .v{font-family:var(--mono);font-size:13.5px;color:var(--ember);white-space:nowrap}
+.addon.zero{background:rgba(79,169,110,.06);border-color:rgba(79,169,110,.2)}
+.addon.zero .l,.addon.zero .v{color:var(--green)}
+
+.tot{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;font-size:14.5px;color:var(--muted)}
+.tot .v{font-family:var(--mono);color:var(--text)}
+.tot.grand{border-top:1px solid var(--line2);margin-top:10px;padding-top:16px}
+.tot.grand .l{font-weight:700;font-size:17px;color:#fff}
+.tot.grand .v{font-size:26px;font-weight:700;color:#fff;font-family:'Archivo',sans-serif;letter-spacing:-.02em}
+.btn{display:block;width:100%;text-align:center;background:var(--ember);color:#0B1410;font-weight:700;font-size:15px;
+ padding:14px;border-radius:999px;margin-top:16px;border:0;cursor:pointer;font-family:'Archivo',sans-serif}
+.micro{font-size:12px;color:var(--faint);text-align:center;margin-top:11px;line-height:1.55}
+
+/* anotaciones */
+.ann{display:flex;gap:11px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);
+ border-left:3px solid var(--green);border-radius:9px;padding:13px 15px;margin-bottom:10px}
+.ann .n{font-family:var(--mono);font-size:10px;font-weight:500;color:#0B1410;background:var(--green);
+ border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.ann .tx{font-size:13.5px;color:var(--muted)}
+.ann .tx b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+.ann.warn{border-left-color:var(--red)}
+.ann.warn .n{background:var(--red);color:#fff}
+
+.diagram{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;overflow-x:auto}
+.diagram svg{display:block;min-width:760px;margin:0 auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.05em}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+footer{margin-top:66px;border-top:1px solid var(--line);padding-top:20px;font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <div class="eyebrow">Explore Tikizia · Ecommerce · Especificación visual</div>
+  <h1>El carrito con recargo de zona, <em>y cómo se calcula.</em></h1>
+  <p class="sub">Tres piezas para el desarrollador: cómo se ve el carrito con el add-on aplicado, el flujo de decisión que produce cada monto, y el modelo de datos que lo sostiene. Ejemplo real: dos tours de Ecoterra, dos adultos, hotel en Zona 2.</p>
+</header>
+
+<!-- ================= 1. CARRITO ================= -->
+<section>
+  <h2>1 · El carrito <span class="dim">tal como lo ve el cliente</span></h2>
+  <p class="lead">El selector de hotel aparece una sola vez y gobierna todo el carrito. Cada tour muestra su propio recargo con el nombre del tour al lado, para que el desglose sea auditable en la orden.</p>
+
+  <div class="cartgrid">
+    <div>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="ph"><div class="t">¿Dónde te estás quedando?</div>
+          <div class="s">Obligatorio · define el recargo de transporte</div></div>
+        <div class="pb">
+          <div class="field">
+            <label>Hotel o alojamiento en La Fortuna</label>
+            <div class="select"><span>The Springs Resort &amp; Spa</span><span class="zn">Zona 2</span></div>
+            <p class="hint">Tu hotel determina si el pick-up tiene costo adicional. Si no aparece en la lista, elegí «Mi hotel no está en la lista» y lo confirmamos con vos antes de cobrar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><div class="t">Tu reserva</div><div class="s">2 experiencias · 2 adultos</div></div>
+        <div class="pb">
+
+          <div class="line">
+            <div class="r1"><span class="nm">Arenal Volcano Park Expedition</span><span class="amt">$132.00</span></div>
+            <div class="sub2">2 adultos × $66.00 · 12 mar 2027 · 07:30</div>
+            <div class="addon"><span class="l">Pick-up Zona 2 — Arenal Volcano Park Expedition
+              <small>Ecoterra · por reservación · 1–10 pax</small></span><span class="v">$50.00</span></div>
+          </div>
+
+          <div class="line">
+            <div class="r1"><span class="nm">Sloth Watching Tour</span><span class="amt">$140.00</span></div>
+            <div class="sub2">2 adultos × $70.00 · 13 mar 2027 · 08:00</div>
+            <div class="addon"><span class="l">Pick-up Zona 2 — Sloth Watching Tour
+              <small>Ecoterra · por reservación · 1–10 pax</small></span><span class="v">$50.00</span></div>
+          </div>
+
+          <div class="line">
+            <div class="r1"><span class="nm">Coffee &amp; Chocolate Tour</span><span class="amt">$100.00</span></div>
+            <div class="sub2">2 adultos × $50.00 · 14 mar 2027 · 08:00</div>
+            <div class="addon zero"><span class="l">Sin cargo por pick-up — Coffee &amp; Chocolate Tour
+              <small>Este tour no incluye transporte · punto de encuentro</small></span><span class="v">$0.00</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="position:sticky;top:24px">
+      <div class="ph"><div class="t">Resumen</div><div class="s">Estimado · no es un total pagadero</div></div>
+      <div class="pb">
+        <div class="tot"><span class="l">Experiencias</span><span class="v">$372.00</span></div>
+        <div class="tot"><span class="l">Recargos de pick-up</span><span class="v">$100.00</span></div>
+        <div class="tot"><span class="l">Base gravable</span><span class="v">$100.00</span></div>
+        <div class="tot"><span class="l">IVA 13%</span><span class="v">$13.00</span></div>
+        <div class="tot grand"><span class="l">Total</span><span class="v">$485.00</span></div>
+        <button class="btn">Continuar al pago →</button>
+        <p class="micro">Los recargos de pick-up se recalculan si cambiás de hotel.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Notas de implementación sobre esta pantalla</h3>
+  <div class="ann"><span class="n">1</span><span class="tx"><b>El recargo es un fee por línea, no un aumento del precio del producto.</b>
+    Se agrega con <code style="font-family:var(--mono);font-size:12.5px;color:var(--green)">woocommerce_cart_calculate_fees</code> y el nombre del tour va dentro de la etiqueta del fee. Así queda visible en la orden, en el email y en el reporte.</span></div>
+  <div class="ann"><span class="n">2</span><span class="tx"><b>Zona 1 y tours sin transporte muestran línea en $0, no se ocultan.</b>
+    El cliente necesita ver que el sistema evaluó su ubicación. Ocultar la línea genera dudas de si el cargo aparecerá después.</span></div>
+  <div class="ann"><span class="n">3</span><span class="tx"><b>El tercer tour del ejemplo tiene <code style="font-family:var(--mono);font-size:12.5px;color:var(--green)">aplica_cargo_zona = no</code>.</b>
+    Es el caso de un tour con punto de encuentro. El cálculo lo salta aunque el cliente esté en Zona 2.</span></div>
+  <div class="ann warn"><span class="n">!</span><span class="tx"><b>La base gravable de este ejemplo asume que la tarifa del tour ya incluye impuesto.</b>
+    Por eso el IVA se calcula solo sobre los $100 de recargos. Si el rack resulta ser antes de impuesto, la base pasa a ser $472 y el total cambia. Esto hay que confirmarlo con contabilidad antes de programar.</span></div>
+</section>
+
+<!-- ================= 2. FLUJO ================= -->
+<section>
+  <h2>2 · Flujo de cálculo <span class="dim">por cada línea del carrito</span></h2>
+  <p class="lead">El hotel se resuelve una vez; el recargo se decide tour por tour. Las dos salidas tempranas evitan consultar la matriz del proveedor cuando no hace falta.</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 860 1130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de flujo del cálculo del recargo por zona">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#4E6B5C"/>
+      </marker>
+      <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#F0801E"/>
+      </marker>
+    </defs>
+    <style>
+      .bx{fill:#182A22;stroke:#2E463A;stroke-width:1.4}
+      .bxs{fill:#1B3527;stroke:#F0801E;stroke-width:1.6}
+      .bxz{fill:#162D22;stroke:#4FA96E;stroke-width:1.4}
+      .dm{fill:#13211B;stroke:#D9A441;stroke-width:1.5}
+      .t{font-family:'Archivo',sans-serif;font-size:13px;fill:#E9F1EB}
+      .tb{font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;fill:#ffffff}
+      .tm{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#93A79A}
+      .tg{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#4FA96E}
+      .lb{font-family:'IBM Plex Mono',monospace;font-size:10.5px;fill:#D9A441;letter-spacing:.06em}
+      .ln{stroke:#4E6B5C;stroke-width:1.4;fill:none}
+      .lo{stroke:#F0801E;stroke-width:1.4;fill:none}
+      .loop{fill:none;stroke:#2E463A;stroke-width:1.3;stroke-dasharray:5 5}
+    </style>
+
+    <!-- inicio -->
+    <rect class="bxs" x="290" y="14" width="280" height="52" rx="26"/>
+    <text class="tb" x="430" y="37" text-anchor="middle">Cliente elige su hotel</text>
+    <text class="tm" x="430" y="54" text-anchor="middle">una sola vez, para todo el carrito</text>
+    <path class="lo" d="M430,66 L430,96" marker-end="url(#aro)"/>
+
+    <rect class="bx" x="310" y="96" width="240" height="44" rx="9"/>
+    <text class="tg" x="430" y="123" text-anchor="middle">zona = hotel.zona</text>
+    <path class="ln" d="M430,140 L430,176" marker-end="url(#ar)"/>
+
+    <!-- loop -->
+    <rect class="loop" x="24" y="176" width="812" height="716" rx="14"/>
+    <text class="lb" x="44" y="199">POR CADA LÍNEA DEL CARRITO</text>
+
+    <!-- decisión 1 -->
+    <polygon class="dm" points="430,218 620,272 430,326 240,272"/>
+    <text class="tb" x="430" y="266" text-anchor="middle">¿El tour aplica cargo de zona?</text>
+    <text class="tm" x="430" y="284" text-anchor="middle">producto.aplica_cargo_zona</text>
+    <path class="ln" d="M620,272 L716,272" marker-end="url(#ar)"/>
+    <text class="lb" x="640" y="264">NO</text>
+    <rect class="bxz" x="716" y="246" width="108" height="52" rx="9"/>
+    <text class="tb" x="770" y="268" text-anchor="middle">Recargo $0</text>
+    <text class="tm" x="770" y="285" text-anchor="middle">sin transporte</text>
+    <path class="ln" d="M430,326 L430,362" marker-end="url(#ar)"/>
+    <text class="lb" x="444" y="346">SÍ</text>
+
+    <!-- decisión 2 -->
+    <polygon class="dm" points="430,362 596,412 430,462 264,412"/>
+    <text class="tb" x="430" y="408" text-anchor="middle">¿zona == Zona 1?</text>
+    <text class="tm" x="430" y="426" text-anchor="middle">La Fortuna centro y alrededores</text>
+    <path class="ln" d="M596,412 L716,412" marker-end="url(#ar)"/>
+    <text class="lb" x="626" y="404">SÍ</text>
+    <rect class="bxz" x="716" y="386" width="108" height="52" rx="9"/>
+    <text class="tb" x="770" y="408" text-anchor="middle">Recargo $0</text>
+    <text class="tm" x="770" y="425" text-anchor="middle">mostrar la línea</text>
+    <path class="ln" d="M430,462 L430,498" marker-end="url(#ar)"/>
+    <text class="lb" x="444" y="482">NO</text>
+
+    <!-- datos -->
+    <rect class="bx" x="276" y="498" width="308" height="60" rx="9"/>
+    <text class="tg" x="430" y="521" text-anchor="middle">proveedor = producto.supplier</text>
+    <text class="tg" x="430" y="541" text-anchor="middle">pax = adultos + niños de la línea</text>
+    <path class="ln" d="M430,558 L430,590" marker-end="url(#ar)"/>
+
+    <!-- decisión modelo -->
+    <polygon class="dm" points="430,590 600,640 430,690 260,640"/>
+    <text class="tb" x="430" y="636" text-anchor="middle">Modelo del proveedor</text>
+    <text class="tm" x="430" y="654" text-anchor="middle">proveedor.modelo_de_cargo</text>
+
+    <!-- rama izquierda -->
+    <path class="ln" d="M260,640 L172,640 L172,706" marker-end="url(#ar)"/>
+    <text class="lb" x="120" y="632">POR RESERVACIÓN</text>
+    <rect class="bx" x="34" y="706" width="276" height="72" rx="9"/>
+    <text class="tg" x="172" y="729" text-anchor="middle">tramo = tramo que contiene pax</text>
+    <text class="tg" x="172" y="748" text-anchor="middle">recargo = matriz[zona][tramo]</text>
+    <text class="tm" x="172" y="767" text-anchor="middle">Ecoterra · Canoa · Desafío</text>
+
+    <!-- rama derecha -->
+    <path class="ln" d="M600,640 L688,640 L688,706" marker-end="url(#ar)"/>
+    <text class="lb" x="640" y="632">POR PERSONA</text>
+    <rect class="bx" x="550" y="706" width="276" height="72" rx="9"/>
+    <text class="tg" x="688" y="736" text-anchor="middle">recargo = matriz[zona] × pax</text>
+    <text class="tm" x="688" y="758" text-anchor="middle">Mundo Aventura</text>
+
+    <!-- merge -->
+    <path class="ln" d="M172,778 L172,812 L430,812" marker-end="url(#ar)"/>
+    <path class="ln" d="M688,778 L688,812 L430,812"/>
+    <rect class="bxs" x="252" y="826" width="356" height="56" rx="9"/>
+    <text class="tb" x="430" y="849" text-anchor="middle">Agregar fee a la línea</text>
+    <text class="tm" x="430" y="867" text-anchor="middle">«Pick-up Zona 2 — Nombre del tour»</text>
+
+    <!-- salida del loop -->
+    <path class="lo" d="M430,892 L430,928" marker-end="url(#aro)"/>
+    <rect class="bx" x="276" y="928" width="308" height="54" rx="9"/>
+    <text class="t" x="430" y="951" text-anchor="middle">Sumar recargos a la base gravable</text>
+    <text class="tm" x="430" y="969" text-anchor="middle">solo si proveedor.iva_incluido = no</text>
+    <path class="ln" d="M430,982 L430,1014" marker-end="url(#ar)"/>
+
+    <rect class="bx" x="276" y="1014" width="308" height="44" rx="9"/>
+    <text class="tg" x="430" y="1041" text-anchor="middle">IVA 13% sobre base gravable</text>
+    <path class="ln" d="M430,1058 L430,1086" marker-end="url(#ar)"/>
+
+    <rect class="bxs" x="310" y="1086" width="240" height="36" rx="18"/>
+    <text class="tb" x="430" y="1110" text-anchor="middle">Total del carrito</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i style="background:#F0801E"></i>Entrada y salida</span>
+    <span><i style="background:#D9A441"></i>Decisión</span>
+    <span><i style="background:#4FA96E"></i>Recargo cero</span>
+    <span><i style="background:#2E463A"></i>Proceso</span>
+  </div>
+</section>
+
+<!-- ================= 3. MODELO DE DATOS ================= -->
+<section>
+  <h2>3 · Modelo de datos <span class="dim">y sus relaciones</span></h2>
+  <p class="lead">Cuatro entidades. La tabla de tarifas vive en el proveedor, no en la zona ni en el producto: es lo que permite que convivan los dos modelos de cobro sin condicionales dispersos por el código.</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del modelo de datos">
+    <defs>
+      <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#4E6B5C"/>
+      </marker>
+    </defs>
+    <style>
+      .e{fill:#182A22;stroke:#2E463A;stroke-width:1.4}
+      .eh{fill:#1E3A2B}
+      .ehs{fill:#33240F}
+      .en{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;fill:#F0801E;letter-spacing:.1em}
+      .ef{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#93A79A}
+      .ek{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#4FA96E}
+      .rl{stroke:#4E6B5C;stroke-width:1.4;fill:none}
+      .rt{font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#6B8175;letter-spacing:.05em}
+      .cap{font-family:'Archivo',sans-serif;font-size:12px;fill:#93A79A}
+    </style>
+
+    <!-- lodging -->
+    <rect class="e" x="24" y="40" width="230" height="150" rx="10"/>
+    <rect class="eh" x="24" y="40" width="230" height="30" rx="10"/>
+    <rect class="eh" x="24" y="60" width="230" height="10"/>
+    <text class="en" x="40" y="60">LODGING</text>
+    <text class="ef" x="40" y="92">nombre</text>
+    <text class="ek" x="40" y="112">zona →</text>
+    <text class="ef" x="40" y="132">destino</text>
+    <text class="ef" x="40" y="152">activo</text>
+    <text class="rt" x="40" y="176">lo elige el cliente</text>
+
+    <!-- zona -->
+    <rect class="e" x="318" y="40" width="224" height="150" rx="10"/>
+    <rect class="eh" x="318" y="40" width="224" height="30" rx="10"/>
+    <rect class="eh" x="318" y="60" width="224" height="10"/>
+    <text class="en" x="334" y="60">PICKUP_ZONE</text>
+    <text class="ef" x="334" y="92">nombre  Zona 1 / 2 / 3</text>
+    <text class="ef" x="334" y="112">destino</text>
+    <text class="ef" x="334" y="132">descripción</text>
+    <text class="ef" x="334" y="152">orden</text>
+    <text class="rt" x="334" y="176">taxonomía por destino</text>
+
+    <!-- supplier -->
+    <rect class="e" x="606" y="40" width="230" height="222" rx="10"/>
+    <rect class="ehs" x="606" y="40" width="230" height="30" rx="10"/>
+    <rect class="ehs" x="606" y="60" width="230" height="10"/>
+    <text class="en" x="622" y="60">SUPPLIER</text>
+    <text class="ef" x="622" y="92">nombre</text>
+    <text class="ek" x="622" y="112">modelo_de_cargo</text>
+    <text class="ef" x="622" y="132">iva_incluido</text>
+    <text class="ef" x="622" y="152">tramos_de_pax[]</text>
+    <text class="ek" x="622" y="172">matriz[zona][tramo]</text>
+    <text class="rt" x="622" y="200">aquí vive toda</text>
+    <text class="rt" x="622" y="216">la lógica de precio</text>
+    <text class="rt" x="622" y="240">editable sin tocar código</text>
+
+    <!-- product -->
+    <rect class="e" x="318" y="330" width="224" height="130" rx="10"/>
+    <rect class="eh" x="318" y="330" width="224" height="30" rx="10"/>
+    <rect class="eh" x="318" y="350" width="224" height="10"/>
+    <text class="en" x="334" y="350">PRODUCT · TOUR</text>
+    <text class="ek" x="334" y="382">supplier →</text>
+    <text class="ek" x="334" y="402">aplica_cargo_zona</text>
+    <text class="ef" x="334" y="422">precio adulto / niño</text>
+    <text class="rt" x="334" y="446">producto WooCommerce</text>
+
+    <!-- relaciones -->
+    <path class="rl" d="M254,115 L318,115" marker-end="url(#ar2)"/>
+    <text class="rt" x="262" y="107">pertenece a</text>
+
+    <path class="rl" d="M542,140 L574,140 L574,151 L606,151" marker-end="url(#ar2)"/>
+    <text class="rt" x="548" y="132">zonas de</text>
+
+    <path class="rl" d="M542,382 L700,382 L700,262" marker-end="url(#ar2)"/>
+    <text class="rt" x="556" y="374">operado por</text>
+
+    <!-- resultado -->
+    <rect class="e" x="24" y="330" width="230" height="130" rx="10" style="stroke:#F0801E"/>
+    <rect x="24" y="330" width="230" height="30" rx="10" fill="#33240F"/>
+    <rect x="24" y="350" width="230" height="10" fill="#33240F"/>
+    <text class="en" x="40" y="350">CÁLCULO</text>
+    <text class="ef" x="40" y="382">zona × proveedor × pax</text>
+    <text class="ef" x="40" y="402">→ recargo de la línea</text>
+    <text class="rt" x="40" y="428">no se guarda:</text>
+    <text class="rt" x="40" y="444">se recalcula siempre</text>
+    <path class="rl" d="M318,395 L254,395" marker-end="url(#ar2)"/>
+
+    <text class="cap" x="24" y="520">Agregar un destino nuevo significa crear sus zonas y sus hoteles.</text>
+    <text class="cap" x="24" y="540">Agregar un proveedor nuevo significa llenar su matriz. Ninguna de las dos cosas toca el código.</text>
+  </svg>
+  </div>
+</section>
+
+<footer>
+  <span>Add-on de transporte por zona · especificación visual</span>
+  <span>Explore Tikizia · septiembre 2026 · complementa el documento Word de especificación técnica</span>
+</footer>
+
+</div></body></html>
